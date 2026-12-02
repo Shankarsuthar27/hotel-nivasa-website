@@ -1,7 +1,8 @@
 {
-  "description": "Explore Hotel Nivasa in Jalor, Rajasthan, view its location, and check availability by selecting travel dates, guests, and rooms.",
+  "title": "Jalore Hotel Booking | Hotel Nivasa – Luxury Stay in Jalore",
+  "description": "Book Hotel Nivasa, the best hotel in Jalore on Station Road. Luxury rooms, Marwari dining & easy access from Ahore, Bhinmal, Takhatgarh & Sanchore.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

@@ -229,17 +229,17 @@ const gallery = [
   {
     src: photos.hero,
     category: "architecture",
-    alt: "Heritage hotel reflected in a tranquil pool",
+    alt: "Hotel Nivasa luxury heritage hotel in Jalore reflected in tranquil courtyard",
   },
-  { src: photos.room1, category: "chambers", alt: "Nivasa Deluxe room chamber" },
-  { src: photos.room2, category: "chambers", alt: "Nivasa Superior room chamber" },
-  { src: photos.room3, category: "chambers", alt: "Nivasa Double & Single Bed chamber" },
-  { src: photos.dining, category: "dining", alt: "Elegant table set for dinner" },
-  { src: photos.courtyard, category: "courtyards", alt: "Rajasthani palace courtyard" },
+  { src: photos.room1, category: "chambers", alt: "Nivasa Deluxe King Room at Hotel Nivasa Jalore" },
+  { src: photos.room2, category: "chambers", alt: "Nivasa Superior Room at Hotel Nivasa Jalore" },
+  { src: photos.room3, category: "chambers", alt: "Nivasa Double & Single Bed Family Room at Hotel Nivasa Jalore" },
+  { src: photos.dining, category: "dining", alt: "Royal Marwari Dining at Hotel Nivasa Jalore" },
+  { src: photos.courtyard, category: "courtyards", alt: "Heritage courtyard at Hotel Nivasa on Station Road Jalore" },
   {
     src: photos.architecture,
     category: "architecture",
-    alt: "Ornate Rajasthani sandstone architecture",
+    alt: "Ornate Rajasthani sandstone architecture near Suvarnagiri Jalore",
   },
 ];
 
@@ -372,6 +372,102 @@ function formatBEDate(dateStr: string) {
   };
 }
 
+type LocalLandingPage = {
+  slug: string;
+  town: string;
+  title: string;
+  metaDescription: string;
+  h1: string;
+  distance: string;
+  highway: string;
+  intro: string;
+  whyChoose: string[];
+  highlights: string;
+};
+
+const localLandingPages: Record<string, LocalLandingPage> = {
+  "/hotel-near-ahore": {
+    slug: "/hotel-near-ahore",
+    town: "Ahore",
+    title: "Best Hotel Near Ahore | Luxury Stay at Hotel Nivasa Jalore",
+    metaDescription:
+      "Looking for a luxury hotel near Ahore? Hotel Nivasa on Station Road, Jalore is just 25 minutes from Ahore with spacious rooms, parking & Marwari dining.",
+    h1: "Best Hotel Near Ahore — Luxury Stay at Hotel Nivasa Jalore",
+    distance: "~18 km · 25 mins from Ahore",
+    highway: "Direct access via NH-325 (Jalore–Ahore Highway)",
+    intro:
+      "Located on Station Road in Shivaji Nagar, Jalore, Hotel Nivasa is the premier luxury hotel near Ahore for business travelers, wedding guests, and families visiting Jalore District. Just a smooth 25-minute drive from Ahore town via NH-325, our boutique heritage property offers quiet, air-conditioned comfort far superior to standard roadside lodges.",
+    whyChoose: [
+      "Only 18 km (25 minutes) from Ahore via NH-325 with effortless arrival at Station Road, Jalore",
+      "Spacious Deluxe, Superior, and Family (Double + Single Bed) rooms starting from ₹4,800/night",
+      "Secure on-site private parking, 24-hour front desk check-in, and high-speed Wi-Fi",
+      "Authentic Royal Marwari dining prepared fresh daily with seasonal regional ingredients",
+    ],
+    highlights:
+      "Whether you are attending a family celebration in Ahore, visiting regional offices, or exploring historic temples and Suvarnagiri Fort in Jalore, Hotel Nivasa combines traditional Marwari warmth with modern hospitality. Book directly online for guaranteed best rates and priority check-in.",
+  },
+  "/hotel-near-bhinmal": {
+    slug: "/hotel-near-bhinmal",
+    town: "Bhinmal",
+    title: "Best Hotel Near Bhinmal | Room Booking – Hotel Nivasa Jalore",
+    metaDescription:
+      "Book the best hotel near Bhinmal at Hotel Nivasa Jalore. Spacious family rooms, Marwari dining & secure parking with easy connectivity from Bhinmal.",
+    h1: "Best Hotel Near Bhinmal — Room Booking at Hotel Nivasa Jalore",
+    distance: "~72 km · 1 hr 20 mins from Bhinmal",
+    highway: "Smooth connectivity via SH-16 & Jalore Station Road",
+    intro:
+      "Travelers seeking a refined, dependable hotel near Bhinmal choose Hotel Nivasa in Jalore for its serene boutique atmosphere, artisanal interiors, and direct highway access. Positioned centrally on Station Road near Jalore Railway Station, our property serves guests traveling between Bhinmal, Sundha Mata Temple, and Jodhpur.",
+    whyChoose: [
+      "Convenient regional hub ~72 km from Bhinmal with direct road & rail links at Jalore Station",
+      "Ideal stopover for pilgrims visiting Sundha Mataji and families traveling across Marwar",
+      "Thoughtfully appointed chambers with king beds, climate control, and private courtyard views",
+      "Instant online room booking with flexible meal plans (Breakfast, MAP, and All Meals)",
+    ],
+    highlights:
+      "After a long journey from Bhinmal or a day of business and pilgrimage, unwind in quiet luxury at Hotel Nivasa. Enjoy freshly cooked Rajasthani thalis, dedicated concierge assistance for local excursions, and safe parking for private vehicles.",
+  },
+  "/hotel-near-sanchore": {
+    slug: "/hotel-near-sanchore",
+    town: "Sanchore",
+    title: "Hotel Near Sanchore | Luxury Rooms at Hotel Nivasa Jalore",
+    metaDescription:
+      "Searching for a luxury hotel near Sanchore? Stay at Hotel Nivasa on Station Road, Jalore with modern rooms, secure parking, and direct online booking.",
+    h1: "Hotel Near Sanchore — Luxury Rooms at Hotel Nivasa Jalore",
+    distance: "~135 km · 2 hrs 15 mins from Sanchore",
+    highway: "Connected via NH-168A & Bhinmal–Jalore Corridor",
+    intro:
+      "For corporate executives, highway travelers, and families looking for an upscale hotel near Sanchore, Hotel Nivasa in Jalore delivers boutique heritage hospitality worth the drive. Situated on Station Road in Shivaji Nagar, we provide a peaceful sanctuary with contemporary comforts and attentive 24-hour service.",
+    whyChoose: [
+      "Preferred luxury accommodation for Sanchore–Jalore–Jodhpur business and family routes",
+      "Family-friendly Double & Single Bed suites accommodating up to 3 guests comfortably",
+      "24-hour concierge, reliable high-speed Wi-Fi for remote work, and GST-compliant invoicing",
+      "Celebration lawn and curated Royal Marwari dining for group gatherings and stays",
+    ],
+    highlights:
+      "Skip basic transit motels and enjoy a restful night in Jalore's finest boutique address. Whether you are heading toward Sanchore, Barmer, or Mount Abu, Hotel Nivasa ensures seamless check-in, spotless rooms, and direct booking savings with promo code NIVASA10.",
+  },
+  "/hotel-near-takhatgarh": {
+    slug: "/hotel-near-takhatgarh",
+    town: "Takhatgarh",
+    title: "Best Hotel Near Takhatgarh | Hotel Nivasa Jalore Booking",
+    metaDescription:
+      "Book the best hotel near Takhatgarh at Hotel Nivasa Jalore. Just 50 minutes away via Ahore–Takhatgarh Road with luxury rooms, parking & Marwari dining.",
+    h1: "Best Hotel Near Takhatgarh — Hotel Nivasa Jalore Booking",
+    distance: "~48 km · 50 mins from Takhatgarh",
+    highway: "Easy drive via Takhatgarh–Ahore–Jalore Road (NH-325)",
+    intro:
+      "Hotel Nivasa is the closest luxury boutique hotel near Takhatgarh, located just 50 minutes away in the heart of Jalore on Station Road. Guests visiting Takhatgarh, Sanderao, and Sumerpur frequently stay with us for our tranquil ambiance, spacious rooms, and warm Rajasthani hospitality.",
+    whyChoose: [
+      "Quick 48 km (50-minute) drive from Takhatgarh via smooth NH-325 highway connectivity",
+      "Minutes from Jalore Railway Station for guests arriving by train to visit Takhatgarh",
+      "Quiet heritage courtyard setting with Deluxe, Superior, and Family rooms",
+      "Complimentary morning tea, secure parking, and Royal Marwari dining on-site",
+    ],
+    highlights:
+      "Perfect for NRI families, wedding parties, and business visitors traveling to Takhatgarh and nearby towns, Hotel Nivasa offers clean, refined rooms and effortless online reservations. Reserve your room directly on our website for instant confirmation.",
+  },
+};
+
 function LotusMark() {
   return (
     <div className="lotus-mark" aria-hidden="true">
@@ -395,13 +491,16 @@ export default function App() {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
     if (typeof window !== "undefined") {
-      const path = window.location.pathname.toLowerCase();
+      const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
       const hash = window.location.hash.toLowerCase();
       if (path.includes("/checkout") || hash === "#checkout") {
         return "/checkout";
       }
       if (path.includes("/availability") || hash === "#availability") {
         return "/availability";
+      }
+      if (localLandingPages[path]) {
+        return path;
       }
     }
     return "/";
@@ -546,8 +645,10 @@ export default function App() {
           hash === `#${sec}`
       );
 
+      const normalizedPath = path.replace(/\/+$/, "") || "/";
       const isCheckout = path.includes("/checkout") || hash === "#checkout";
       const isAvailability = path.includes("/availability") || hash === "#availability";
+      const isLocalPage = Boolean(localLandingPages[normalizedPath]);
 
       if (isCheckout) {
         setCurrentRoute("/checkout");
@@ -564,6 +665,11 @@ export default function App() {
       } else if (isAvailability) {
         setCurrentRoute("/availability");
         setBookingOpen(true);
+      } else if (isLocalPage) {
+        setCurrentRoute(normalizedPath);
+        setBookingOpen(false);
+        setCheckoutOpen(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         setCurrentRoute("/");
         setBookingOpen(false);
@@ -688,6 +794,42 @@ export default function App() {
 
     const newUrl = `/checkout${params.toString() ? `?${params.toString()}` : ""}`;
     window.history.pushState({ page: "checkout" }, "", newUrl);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Dynamically update document title and meta description per route for SEO
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const localPage = localLandingPages[currentRoute];
+    let title = "Jalore Hotel Booking | Hotel Nivasa – Luxury Stay in Jalore";
+    let description =
+      "Book Hotel Nivasa, the best hotel in Jalore on Station Road. Luxury rooms, Marwari dining & easy access from Ahore, Bhinmal, Takhatgarh & Sanchore.";
+
+    if (localPage) {
+      title = localPage.title;
+      description = localPage.metaDescription;
+    } else if (currentRoute === "/availability") {
+      title = "Check Room Availability & Book Hotel in Jalore | Hotel Nivasa";
+      description =
+        "Check live room availability and book Deluxe, Superior, and Family rooms directly at Hotel Nivasa on Station Road, Jalore.";
+    } else if (currentRoute === "/checkout") {
+      title = "Complete Your Reservation | Hotel Nivasa Jalore";
+    }
+
+    document.title = title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute("content", description);
+    }
+  }, [currentRoute]);
+
+  const navigateToLocalPage = (slug: string) => {
+    setMenuOpen(false);
+    setBookingOpen(false);
+    setCheckoutOpen(false);
+    setConfirmedBooking(null);
+    setCurrentRoute(slug);
+    window.history.pushState({ page: slug }, "", slug);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -1397,6 +1539,7 @@ export default function App() {
           <a
             href="/availability"
             className="mobile-reserve"
+            aria-label="Book Hotel in Jalore"
             onClick={(e) => {
               e.preventDefault();
               navigateToAvailability();
@@ -1408,6 +1551,7 @@ export default function App() {
         <a
           href="/availability"
           className="reserve-button"
+          aria-label="Book Hotel in Jalore"
           onClick={(e) => {
             e.preventDefault();
             navigateToAvailability();
@@ -1453,25 +1597,48 @@ export default function App() {
 
         {/* Hero Content */}
         <div className="hero-content">
-          <p className="eyebrow light">Jalore hotel</p>
-          <h1>
-            hotel in Jalore
-            <br />
-            Hotel Nivasa Jalore
-          </h1>
-          <p className="hero-subtitle">
-            room booking in Jalore, luxury stay Jalore
-          </p>
-          <a
-            className="text-link light"
-            href="/story"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToSection("story");
-            }}
-          >
-            Discover Nivasa <Icon name="arrow" size={18} />
-          </a>
+          {localLandingPages[currentRoute] ? (
+            <>
+              <p className="eyebrow light">{localLandingPages[currentRoute].distance}</p>
+              <h1>{localLandingPages[currentRoute].h1}</h1>
+              <p className="hero-subtitle">
+                {localLandingPages[currentRoute].highway} · Direct room booking on Station Road, Jalore.
+              </p>
+              <a
+                className="text-link light"
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToHome();
+                }}
+              >
+                Explore Main Hotel Page <Icon name="arrow" size={18} />
+              </a>
+            </>
+          ) : (
+            <>
+              <p className="eyebrow light">A heritage address in Jalore</p>
+              <h1>
+                Hotel Nivasa —
+                <br />
+                Luxury Hotel in Jalore
+              </h1>
+              <p className="hero-subtitle">
+                Timeless Rajasthani hospitality on Station Road. Enjoy spacious rooms, Royal Marwari
+                dining, and instant direct hotel booking in Jalore.
+              </p>
+              <a
+                className="text-link light"
+                href="/story"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToSection("story");
+                }}
+              >
+                Discover Nivasa <Icon name="arrow" size={18} />
+              </a>
+            </>
+          )}
         </div>
 
         {/* Sliding Navigation Controls */}
@@ -1626,6 +1793,7 @@ export default function App() {
           <a
             href="/availability"
             className="availability-button"
+            aria-label="Check Room Availability and Book Hotel in Jalore"
             onClick={(e) => {
               e.preventDefault();
               checkAvailability();
@@ -1641,10 +1809,67 @@ export default function App() {
         )}
       </section>
 
+      {localLandingPages[currentRoute] && (
+        <section className="section local-seo-section">
+          <div className="local-seo-container">
+            <p className="eyebrow">
+              Convenient Stay Near {localLandingPages[currentRoute].town}
+            </p>
+            <h2>
+              Why Guests from {localLandingPages[currentRoute].town} Choose Hotel Nivasa
+            </h2>
+            <LotusMark />
+            <p className="lead">{localLandingPages[currentRoute].intro}</p>
+            <ul className="local-seo-list">
+              {localLandingPages[currentRoute].whyChoose.map((item) => (
+                <li key={item}>
+                  <Icon name="check" size={16} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="local-seo-highlights">
+              {localLandingPages[currentRoute].highlights}
+            </p>
+            <div className="local-seo-actions">
+              <a
+                href="/availability"
+                className="primary-button"
+                aria-label={`Book Hotel in Jalore near ${localLandingPages[currentRoute].town}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToAvailability();
+                }}
+              >
+                Book Your Room in Jalore <Icon name="arrow" size={18} />
+              </a>
+              <a
+                href="/"
+                className="text-link"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToHome();
+                }}
+              >
+                Back to Hotel Nivasa Home <Icon name="arrow" size={18} />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section id="story" className="story section">
         <div className="story-images reveal">
-          <img className="story-main" src={photos.courtyard} alt="Historic Rajasthani courtyard" />
-          <img className="story-detail" src={photos.detail} alt="Ornate sandstone arches" />
+          <img
+            className="story-main"
+            src={photos.courtyard}
+            alt="Historic Rajasthani courtyard at Hotel Nivasa Jalore"
+          />
+          <img
+            className="story-detail"
+            src={photos.detail}
+            alt="Ornate sandstone arches at Hotel Nivasa Jalore"
+          />
           <div className="year-seal">
             <strong>2026</strong>
             <span>A new chapter</span>
@@ -1709,7 +1934,11 @@ export default function App() {
             .map((room, index) => (
               <article className={`room-card reveal delay-${(index % 3) + 1}`} key={room.name}>
                 <div className="room-image">
-                  <img src={room.image} alt={room.name} loading="lazy" />
+                  <img
+                    src={room.image}
+                    alt={`${room.name} (${room.bed}) at Hotel Nivasa Jalore`}
+                    loading="lazy"
+                  />
                   <span>From {room.price} / night</span>
                 </div>
                 <div className="room-content">
@@ -1726,6 +1955,7 @@ export default function App() {
                     <a
                       href={`/availability?room=${bookingRooms.find((r) => r.name === room.name)?.id || "deluxe"}`}
                       className="book-link"
+                      aria-label={`Book ${room.name} at Hotel Nivasa Jalore`}
                       onClick={(e) => {
                         e.preventDefault();
                         navigateToAvailability(room.name);
@@ -1744,7 +1974,7 @@ export default function App() {
         <article className="feature-card reveal">
           <img
             src={photos.dining}
-            alt="A refined dining table prepared for dinner"
+            alt="Royal Marwari Dining at Hotel Nivasa Jalore"
             loading="lazy"
           />
           <div className="feature-content">
@@ -1771,7 +2001,11 @@ export default function App() {
           </div>
         </article>
         <article id="experiences" className="feature-card reveal delay-1">
-          <img src={photos.fort} alt="Rajasthani fort rising above the landscape" loading="lazy" />
+          <img
+            src={photos.fort}
+            alt="Suvarnagiri Fort and Jalore heritage landscape near Hotel Nivasa"
+            loading="lazy"
+          />
           <div className="feature-content">
             <p className="eyebrow light">Beyond our doors</p>
             <h2>
@@ -1897,6 +2131,17 @@ export default function App() {
               Plus Code: 8JXJ+PC Jalor, Rajasthan
             </span>
           </p>
+          <div className="regional-connectivity">
+            <strong>Conveniently Connected Across Jalore District</strong>
+            <p>
+              Located on Station Road in Shivaji Nagar—just minutes from Jalor Railway Station—Hotel
+              Nivasa is the preferred luxury stay for travelers visiting <strong>Ahore</strong>,{" "}
+              <strong>Takhatgarh</strong>, <strong>Bhinmal</strong>, and <strong>Sanchore</strong>.
+              Whether you are traveling for business, family celebrations, or a heritage trip to
+              Suvarnagiri Fort and Sundha Mata, our central Jalore hotel offers effortless highway
+              connectivity across western Rajasthan.
+            </p>
+          </div>
           <div className="distance-grid">
             <div>
               <Icon name="train" />
@@ -1937,6 +2182,26 @@ export default function App() {
                 onClick={(e) => {
                   e.preventDefault();
                   navigateToSection(target);
+                }}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+          <div>
+            <h3>Nearby Destinations</h3>
+            {[
+              ["Hotel Near Ahore", "/hotel-near-ahore"],
+              ["Hotel Near Bhinmal", "/hotel-near-bhinmal"],
+              ["Hotel Near Sanchore", "/hotel-near-sanchore"],
+              ["Hotel Near Takhatgarh", "/hotel-near-takhatgarh"],
+            ].map(([label, slug]) => (
+              <a
+                key={slug}
+                href={slug}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToLocalPage(slug);
                 }}
               >
                 {label}
