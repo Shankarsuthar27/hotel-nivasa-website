@@ -3,6 +3,11 @@ import logoImg from "./assets/hotel_nivasa_logo_transparent.png";
 import room1Img from "./assets/nivasa-deluxe.jpg";
 import room2Img from "./assets/nivasa-superior.jpg";
 import room3Img from "./assets/nivasa-double-single.jpg";
+import {
+  getDefaultRoomCatalog,
+  subscribeToRoomCatalog,
+  type RoomCatalogItem,
+} from "./services/roomsService";
 
 const photos = {
   hero: "https://images.unsplash.com/photo-1694366454450-7979697bab21?auto=format&fit=crop&w=2000&q=88",
@@ -189,41 +194,11 @@ function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   );
 }
 
-const rooms = [
-  {
-    name: "Nivasa Deluxe",
-    category: "deluxe",
-    kicker: "Quietly considered",
-    image: photos.room1,
-    size: "310 sq. ft.",
-    bed: "King Bed",
-    guests: "2 Guests",
-    view: "Courtyard view",
-    price: "₹4,800",
-  },
-  {
-    name: "Nivasa Superior",
-    category: "superior",
-    kicker: "Quietly considered",
-    image: photos.room2,
-    size: "380 sq. ft.",
-    bed: "King Bed",
-    guests: "2 Guests",
-    view: "City & garden view",
-    price: "₹6,200",
-  },
-  {
-    name: "Nivasa Double & Single Bed",
-    category: "family",
-    kicker: "Family & group stay",
-    image: photos.room3,
-    size: "480 sq. ft.",
-    bed: "1 Double + 1 Single Bed",
-    guests: "3 Guests",
-    view: "City & garden view",
-    price: "₹7,200",
-  },
-];
+const defaultRoomCatalog = getDefaultRoomCatalog({
+  room1: room1Img,
+  room2: room2Img,
+  room3: room3Img,
+});
 
 const gallery = [
   {
@@ -240,126 +215,6 @@ const gallery = [
     src: photos.architecture,
     category: "architecture",
     alt: "Ornate Rajasthani sandstone architecture near Suvarnagiri Jalore",
-  },
-];
-
-const bookingRooms = [
-  {
-    id: "deluxe",
-    name: "Nivasa Deluxe",
-    badge: "Few Rooms Available",
-    image: photos.room1,
-    size: "310 sq ft",
-    guests: "Up to 2 guests",
-    view: "Courtyard View",
-    description:
-      "The Nivasa Deluxe offers a serene heritage escape surrounded by lush greenery, featuring comfortable interiors, charming aesthetics, and a tranquil ambience for a relaxing stay.",
-    amenities: [
-      "Wi-Fi Facility",
-      "Television",
-      "Tea/coffee Maker",
-      "Bottled Water",
-      "Air Conditioning",
-      "+5 more",
-    ],
-    plans: [
-      {
-        id: "deluxe-cp",
-        name: "Room with breakfast",
-        originalPrice: 5600,
-        price: 4800,
-      },
-      {
-        id: "deluxe-map",
-        name: "Room with breakfast, lunch or dinner",
-        originalPrice: 6800,
-        price: 5800,
-      },
-      {
-        id: "deluxe-ap",
-        name: "Room with all meals",
-        originalPrice: 7900,
-        price: 6800,
-      },
-    ],
-  },
-  {
-    id: "superior",
-    name: "Nivasa Superior",
-    badge: "Few Rooms Available",
-    image: photos.room2,
-    size: "380 sq ft",
-    guests: "Up to 2 guests",
-    view: "City & Garden View",
-    description:
-      "Experience the perfect harmony of contemporary luxury and palace heritage in our Nivasa Superior rooms. Designed for today's modern traveller with premium hardwood flooring and generous natural light.",
-    amenities: [
-      "Wi-Fi Facility",
-      "Television",
-      "Tea/coffee Maker",
-      "Bottled Water",
-      "Air Conditioning",
-      "+5 more",
-    ],
-    plans: [
-      {
-        id: "superior-cp",
-        name: "Room with breakfast",
-        originalPrice: 7200,
-        price: 6200,
-      },
-      {
-        id: "superior-map",
-        name: "Room with breakfast, lunch or dinner",
-        originalPrice: 8400,
-        price: 7200,
-      },
-      {
-        id: "superior-ap",
-        name: "Room with all meals",
-        originalPrice: 9500,
-        price: 8200,
-      },
-    ],
-  },
-  {
-    id: "family",
-    name: "Nivasa Double & Single Bed",
-    badge: "Few Rooms Available",
-    image: photos.room3,
-    size: "480 sq ft",
-    guests: "Up to 3 guests",
-    view: "City & Courtyard View",
-    description:
-      "Ideal for families and traveling companions, featuring one double bed and one single bed with generous lounging room, spacious vanity desk, and modern Marwari touches.",
-    amenities: [
-      "1 Double + 1 Single Bed",
-      "Wi-Fi Facility",
-      "Television",
-      "Tea/coffee Maker",
-      "Bottled Water",
-      "+5 more",
-    ],
-    plans: [
-      {
-        id: "family-cp",
-        name: "Room with breakfast",
-        originalPrice: 8500,
-        price: 7200,
-      },
-      {
-        id: "family-map",
-        name: "Room with breakfast, lunch or dinner",
-        originalPrice: 9800,
-        price: 8400,
-      },
-      {
-        id: "family-ap",
-        name: "Room with all meals",
-        originalPrice: 11200,
-        price: 9600,
-      },
-    ],
   },
 ];
 
@@ -479,6 +334,10 @@ function LotusMark() {
 }
 
 export default function App() {
+  const [roomCatalog, setRoomCatalog] = useState<RoomCatalogItem[]>(defaultRoomCatalog);
+  const bookingRooms = roomCatalog;
+  const rooms = roomCatalog.map((r) => ({ ...r, price: r.priceFormatted }));
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [checkIn, setCheckIn] = useState("2026-11-19");
@@ -538,6 +397,32 @@ export default function App() {
     planName: string;
     price: number;
   } | null>(null);
+
+  // Subscribe to live Firestore room types & room inventory
+  useEffect(() => {
+    const unsubscribe = subscribeToRoomCatalog(
+      { room1: room1Img, room2: room2Img, room3: room3Img },
+      (liveCatalog) => {
+        setRoomCatalog(liveCatalog);
+        setSelectedPlan((prev) => {
+          if (!prev) return prev;
+          const matchingRoom = liveCatalog.find((r) => r.id === prev.roomId);
+          const matchingPlan = matchingRoom?.plans.find((p) => p.id === prev.planId);
+          if (!matchingRoom || !matchingPlan) return prev;
+          if (matchingPlan.price === prev.price && matchingRoom.name === prev.roomName) {
+            return prev;
+          }
+          return {
+            ...prev,
+            roomName: matchingRoom.name,
+            planName: matchingPlan.name,
+            price: matchingPlan.price,
+          };
+        });
+      }
+    );
+    return () => unsubscribe();
+  }, []);
   const [promoInput, setPromoInput] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoOpen, setPromoOpen] = useState(false);
@@ -2549,6 +2434,7 @@ export default function App() {
                               </div>
                               <span className="be-price-note">
                                 Estimate for 1 room / night
+                                {plan.extraAdult ? ` · Extra Adult ₹${plan.extraAdult.toLocaleString("en-IN")}` : ""}
                               </span>
                             </div>
                             <button
