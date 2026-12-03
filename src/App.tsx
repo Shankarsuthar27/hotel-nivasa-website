@@ -2096,7 +2096,7 @@ export default function App() {
           <div>
             <h3>Contact</h3>
             <a href="tel:+918778085139">+91 87780 85139</a>
-            <a href="mailto:reservations@hotelnivasa.com">reservations@hotelnivasa.com</a>
+            <a href="mailto:info@hotelnivasa.com">info@hotelnivasa.com</a>
             <span>Check-in: 2:00 PM</span>
             <span>Check-out: 11:00 AM</span>
           </div>
