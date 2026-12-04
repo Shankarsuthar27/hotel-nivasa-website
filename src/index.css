@@ -3061,3 +3061,502 @@ footer {
     transform: none !important;
   }
 }
+
+@media (max-width: 768px) {
+  .booking-engine-modal {
+    padding-bottom: 104px;
+  }
+
+  .be-top-nav {
+    padding: 10px 16px;
+  }
+
+  .be-brand {
+    gap: 9px;
+  }
+
+  .be-brand img {
+    height: 36px;
+  }
+
+  .be-brand-text h1 {
+    font-size: 17px;
+  }
+
+  .be-nav-right {
+    display: none;
+  }
+
+  .be-search-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .be-bar-item,
+  .be-bar-item.hotel-item {
+    min-width: 0;
+    min-height: 48px;
+    padding: 7px 9px;
+  }
+
+  .be-bar-item input[type="date"] {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  .be-bar-val {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+  }
+
+  .be-banner {
+    width: calc(100% - 32px);
+    margin-top: 14px;
+    padding: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .be-layout {
+    width: calc(100% - 32px);
+    margin: 16px auto 24px;
+    gap: 16px;
+  }
+
+  .be-rooms-list {
+    gap: 16px;
+  }
+
+  .be-room-card {
+    border-radius: 14px;
+  }
+
+  .be-room-main {
+    padding: 0;
+    gap: 0;
+  }
+
+  .be-room-img {
+    height: 210px;
+    border-radius: 0;
+  }
+
+  .be-room-info {
+    padding: 16px;
+  }
+
+  .be-room-header {
+    align-items: flex-start;
+  }
+
+  .be-room-title {
+    font-size: 22px;
+  }
+
+  .be-room-specs,
+  .be-room-desc {
+    font-size: 14px;
+  }
+
+  .be-room-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .be-amenity-pills {
+    gap: 8px;
+  }
+
+  .be-pill {
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .be-plan-section-title {
+    padding: 14px 16px 8px;
+  }
+
+  .be-plan-row {
+    padding: 14px 16px;
+  }
+
+  .be-plan-right {
+    gap: 8px;
+  }
+
+  .be-select-btn {
+    min-width: 82px;
+    padding: 10px 14px;
+  }
+
+  .be-summary-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(3px);
+  }
+
+  .be-sidebar {
+    position: fixed;
+    z-index: 21;
+    inset: auto 0 0;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.18);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 220ms ease, visibility 220ms ease;
+  }
+
+  .be-sidebar.is-open {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .be-mobile-sheet-top {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .be-mobile-sheet-handle,
+  .co-mobile-sheet-handle {
+    display: block;
+    width: 48px;
+    height: 5px;
+    margin: 0 auto 20px;
+    border-radius: 999px;
+    background: #d1d5db;
+  }
+
+  .be-mobile-sheet-top > div,
+  .co-mobile-sheet-top > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 20px;
+    color: #1e293b;
+  }
+
+  .be-mobile-sheet-top button,
+  .co-mobile-sheet-top button {
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: #1e293b;
+  }
+
+  .be-mobile-action-bar {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
+  }
+
+  .be-mobile-total,
+  .co-mobile-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #1e293b;
+    text-align: left;
+  }
+
+  .be-mobile-total {
+    flex: 0 0 28%;
+    position: relative;
+    padding-right: 20px;
+  }
+
+  .be-mobile-total span,
+  .co-mobile-total span {
+    color: #6b7280;
+    font-size: 12px;
+  }
+
+  .be-mobile-total strong,
+  .co-mobile-total strong {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .be-mobile-total svg {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%) rotate(-90deg);
+    color: #6b7280;
+  }
+
+  .be-mobile-continue {
+    flex: 1;
+    min-height: 54px;
+    border: 0;
+    border-radius: 12px;
+    background: #d2c0a5;
+    color: #352d23;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(70, 53, 32, 0.14);
+  }
+
+  .be-mobile-continue:disabled {
+    opacity: 0.62;
+  }
+
+  .co-topbar {
+    height: 64px;
+  }
+
+  .co-topbar-inner {
+    padding: 0 12px;
+  }
+
+  .co-back-btn {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+
+  .co-logo-img {
+    height: 40px;
+    max-width: 120px;
+  }
+
+  .co-hotel-page-link {
+    display: none;
+  }
+
+  .co-container {
+    padding: 18px 16px calc(112px + env(safe-area-inset-bottom));
+  }
+
+  .co-layout-grid {
+    display: block;
+  }
+
+  .co-mobile-summary-toggle {
+    width: 100%;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px;
+    padding: 0 16px;
+    border: 1px solid #eef0f3;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #1e293b;
+    text-align: left;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+
+  .co-mobile-summary-toggle span {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .co-mobile-summary-toggle strong {
+    font-size: 17px;
+  }
+
+  .co-page-heading {
+    margin-bottom: 16px;
+    font-family: var(--sans);
+    font-size: 26px;
+    letter-spacing: -0.03em;
+  }
+
+  .co-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .co-field-label {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .co-input,
+  .co-select,
+  .co-textarea {
+    min-height: 52px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  .co-textarea {
+    min-height: 120px;
+  }
+
+  .co-row-2 {
+    gap: 0;
+  }
+
+  .co-field {
+    margin-bottom: 20px;
+  }
+
+  .co-policy-box {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .co-card-title {
+    font-size: 17px;
+  }
+
+  .co-checkbox-row input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+  }
+
+  .co-checkbox-text,
+  .co-policy-disclaimer {
+    font-size: 14px;
+  }
+
+  .co-policy-disclaimer {
+    padding-left: 34px;
+    line-height: 1.6;
+  }
+
+  .co-pay-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    border: 0;
+    background: #f8fafc;
+    box-shadow: none;
+  }
+
+  .co-mobile-paybar {
+    position: fixed;
+    z-index: 70;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
+  }
+
+  .co-mobile-total {
+    flex: 0 0 38%;
+    position: relative;
+  }
+
+  .co-mobile-total span {
+    letter-spacing: 0.05em;
+  }
+
+  .co-mobile-total strong {
+    font-size: 20px;
+  }
+
+  .co-mobile-total small {
+    color: #9ca3af;
+    font-size: 11px;
+  }
+
+  .co-mobile-pay-button {
+    flex: 1;
+    min-height: 54px;
+    border: 0;
+    border-radius: 14px;
+    background: #c5a880;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .co-mobile-pay-button:disabled {
+    opacity: 0.58;
+  }
+
+  .co-confirm-button {
+    display: none;
+  }
+
+  .co-summary-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(3px);
+  }
+
+  .co-sidebar {
+    position: fixed;
+    z-index: 90;
+    inset: auto 0 0;
+    max-height: 88vh;
+    max-height: 88dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 8px 20px calc(24px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.18);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 220ms ease, visibility 220ms ease;
+  }
+
+  .co-sidebar.is-open {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .co-mobile-sheet-top {
+    display: block;
+    margin-bottom: 20px;
+  }
+}
+
+@media (min-width: 769px) {
+  .be-mobile-sheet-top,
+  .be-mobile-action-bar,
+  .be-summary-backdrop,
+  .co-mobile-summary-toggle,
+  .co-mobile-sheet-top,
+  .co-mobile-paybar,
+  .co-summary-backdrop {
+    display: none;
+  }
+}

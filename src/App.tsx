@@ -344,6 +344,8 @@ export default function App() {
   const [checkOut, setCheckOut] = useState("2026-11-20");
   const [guestOpen, setGuestOpen] = useState(false);
   const [beGuestOpen, setBeGuestOpen] = useState(false);
+  const [bookingSummaryOpen, setBookingSummaryOpen] = useState(false);
+  const [checkoutSummaryOpen, setCheckoutSummaryOpen] = useState(false);
   const [guests, setGuests] = useState({ adults: 2, children: 0, rooms: 1 });
   const [roomFilter, setRoomFilter] = useState("all");
   const [galleryFilter, setGalleryFilter] = useState("all");
@@ -960,12 +962,22 @@ export default function App() {
 
         {/* Main Content Container */}
         <main className="co-container">
+          <button
+            type="button"
+            className="co-mobile-summary-toggle"
+            onClick={() => setCheckoutSummaryOpen(true)}
+            aria-expanded={checkoutSummaryOpen}
+          >
+            <span>Booking Summary</span>
+            <strong>₹{checkoutTotal.toLocaleString("en-IN")}</strong>
+            <Icon name="chevron" size={20} />
+          </button>
           <div className="co-layout-grid">
             {/* Left Column: Guest Information & Agreements */}
             <div className="co-form-column">
               <h1 className="co-page-heading">Guest Information</h1>
 
-              <form onSubmit={handleCheckoutSubmit}>
+              <form id="checkout-form" onSubmit={handleCheckoutSubmit}>
                 {/* Personal Details Card */}
                 <div className="co-card">
                   {/* TITLE * */}
@@ -1205,7 +1217,25 @@ export default function App() {
             </div>
 
             {/* Right Column: STAY DETAILS Sidebar matching screenshot */}
-            <aside className="co-sidebar" aria-label="Stay Details">
+            <aside
+              className={`co-sidebar ${checkoutSummaryOpen ? "is-open" : ""}`}
+              aria-label="Stay Details"
+              role={checkoutSummaryOpen ? "dialog" : undefined}
+              aria-modal={checkoutSummaryOpen || undefined}
+            >
+              <div className="co-mobile-sheet-top">
+                <span className="co-mobile-sheet-handle" />
+                <div>
+                  <strong>Booking Summary</strong>
+                  <button
+                    type="button"
+                    onClick={() => setCheckoutSummaryOpen(false)}
+                    aria-label="Close booking summary"
+                  >
+                    <Icon name="close" size={22} />
+                  </button>
+                </div>
+              </div>
               <div className="co-sidebar-title">STAY DETAILS</div>
               <div className="co-hotel-name">
                 🏨 Hotel Nivasa, Jalore
@@ -1312,6 +1342,35 @@ export default function App() {
             </aside>
           </div>
         </main>
+
+        {checkoutSummaryOpen && (
+          <button
+            type="button"
+            className="co-summary-backdrop"
+            aria-label="Close booking summary"
+            onClick={() => setCheckoutSummaryOpen(false)}
+          />
+        )}
+        <div className="co-mobile-paybar">
+          <button
+            type="button"
+            className="co-mobile-total"
+            onClick={() => setCheckoutSummaryOpen(true)}
+            aria-label={`View booking summary, total ₹${checkoutTotal.toLocaleString("en-IN")}`}
+          >
+            <span>TOTAL</span>
+            <strong>₹{checkoutTotal.toLocaleString("en-IN")}</strong>
+            <small>Include taxes</small>
+          </button>
+          <button
+            type="submit"
+            form="checkout-form"
+            className="co-mobile-pay-button"
+            disabled={!checkoutForm.agreeTerms || !checkoutForm.agreeCancellation}
+          >
+            Pay Now
+          </button>
+        </div>
 
         {/* Confirmation Modal when Confirm & Pay is submitted */}
         {confirmedBooking && (
@@ -2453,7 +2512,33 @@ export default function App() {
             </div>
 
             {/* Right Column: Sticky STAY DETAILS Sidebar matching Image 1 */}
-            <aside className="be-sidebar" aria-label="Stay Details Summary">
+            {bookingSummaryOpen && (
+              <button
+                type="button"
+                className="be-summary-backdrop"
+                aria-label="Close booking summary"
+                onClick={() => setBookingSummaryOpen(false)}
+              />
+            )}
+            <aside
+              className={`be-sidebar ${bookingSummaryOpen ? "is-open" : ""}`}
+              aria-label="Stay Details Summary"
+              role={bookingSummaryOpen ? "dialog" : undefined}
+              aria-modal={bookingSummaryOpen || undefined}
+            >
+              <div className="be-mobile-sheet-top">
+                <span className="be-mobile-sheet-handle" />
+                <div>
+                  <strong>Booking Summary</strong>
+                  <button
+                    type="button"
+                    onClick={() => setBookingSummaryOpen(false)}
+                    aria-label="Close booking summary"
+                  >
+                    <Icon name="close" size={22} />
+                  </button>
+                </div>
+              </div>
               <div className="be-sidebar-title">STAY DETAILS</div>
 
               {/* Check-In / Nights / Check-Out */}
@@ -2531,6 +2616,27 @@ export default function App() {
                 Continue to Checkout
               </button>
             </aside>
+          </div>
+
+          <div className="be-mobile-action-bar">
+            <button
+              type="button"
+              className="be-mobile-total"
+              onClick={() => setBookingSummaryOpen(true)}
+              aria-label={`View booking summary, total ₹${totalPayable.toLocaleString("en-IN")}`}
+            >
+              <span>Total</span>
+              <strong>₹{totalPayable.toLocaleString("en-IN")}</strong>
+              <Icon name="chevron" size={20} />
+            </button>
+            <button
+              type="button"
+              className="be-mobile-continue"
+              disabled={!selectedPlan}
+              onClick={() => navigateToCheckout()}
+            >
+              Continue
+            </button>
           </div>
 
           {/* Checkout Modal when Continue to Checkout is clicked */}
