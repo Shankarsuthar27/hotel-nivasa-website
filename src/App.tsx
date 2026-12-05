@@ -8,6 +8,15 @@ import {
   subscribeToRoomCatalog,
   type RoomCatalogItem,
 } from "./services/roomsService";
+import {
+  calculatePayableAmount,
+  calculateTaxAmount,
+  DEFAULT_TAX_SETTINGS,
+  getTaxRateForAmount,
+  splitTaxAmount,
+  subscribeToTaxSettings,
+  type TaxSettings,
+} from "./services/taxService";
 
 const photos = {
   hero: "https://images.unsplash.com/photo-1694366454450-7979697bab21?auto=format&fit=crop&w=2000&q=88",
@@ -335,6 +344,7 @@ function LotusMark() {
 
 export default function App() {
   const [roomCatalog, setRoomCatalog] = useState<RoomCatalogItem[]>(defaultRoomCatalog);
+  const [taxSettings, setTaxSettings] = useState<TaxSettings>(DEFAULT_TAX_SETTINGS);
   const bookingRooms = roomCatalog;
   const rooms = roomCatalog.map((r) => ({ ...r, price: r.priceFormatted }));
 
@@ -427,6 +437,9 @@ export default function App() {
     );
     return () => unsubscribe();
   }, []);
+
+  useEffect(() => subscribeToTaxSettings(setTaxSettings), []);
+
   const [promoInput, setPromoInput] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);
   const [promoOpen, setPromoOpen] = useState(false);
@@ -807,8 +820,17 @@ export default function App() {
   const tariff = selectedPlan ? selectedPlan.price * nights * guests.rooms : 0;
   const discount = promoApplied ? Math.round(tariff * 0.1) : 0;
   const netTariff = tariff - discount;
-  const taxes = netTariff > 0 ? Math.round(netTariff * 0.12) : 0;
-  const totalPayable = netTariff + taxes;
+  const gstRate = selectedPlan ? getTaxRateForAmount(taxSettings, selectedPlan.price) : undefined;
+  const taxes =
+    gstRate === undefined
+      ? 0
+      : calculateTaxAmount(netTariff, gstRate, taxSettings.priceInclusion);
+  const totalPayable = calculatePayableAmount(netTariff, taxes, taxSettings.priceInclusion);
+  const taxSplits = splitTaxAmount(taxes, taxSettings.splits);
+  const taxLabel =
+    gstRate === undefined
+      ? "Taxes & Fees"
+      : `Taxes & Fees (${gstRate}% ${taxSettings.presentationLabel})`;
 
   const togglePlan = (
     roomId: string,
@@ -888,8 +910,18 @@ export default function App() {
   const checkoutTariff = activePlan.price * nights * guests.rooms;
   const checkoutDiscount = promoApplied ? Math.round(checkoutTariff * 0.1) : 0;
   const checkoutNet = checkoutTariff - checkoutDiscount;
-  const checkoutTaxes = checkoutNet > 0 ? Math.round(checkoutNet * 0.12) : 0;
-  const checkoutTotal = checkoutNet + checkoutTaxes;
+  const checkoutGstRate = getTaxRateForAmount(taxSettings, activePlan.price);
+  const checkoutTaxes = calculateTaxAmount(
+    checkoutNet,
+    checkoutGstRate,
+    taxSettings.priceInclusion
+  );
+  const checkoutTotal = calculatePayableAmount(
+    checkoutNet,
+    checkoutTaxes,
+    taxSettings.priceInclusion
+  );
+  const checkoutTaxSplits = splitTaxAmount(checkoutTaxes, taxSettings.splits);
   const checkoutEmi = Math.round(checkoutTotal / 12);
 
   const handleCheckoutSubmit = (e: React.FormEvent) => {
@@ -922,7 +954,7 @@ export default function App() {
   };
 
   const handleCheckoutWhatsApp = () => {
-    const text = `*HOTEL NIVASA RESERVATION INQUIRY*%0A%0A*Guest Name:* ${checkoutForm.title} ${checkoutForm.firstName} ${checkoutForm.lastName}%0A*Phone:* ${checkoutForm.phone}%0A*Email:* ${checkoutForm.email}%0A*Location:* ${checkoutForm.city}, ${checkoutForm.state}, ${checkoutForm.country}%0A*Room:* ${activePlan.roomName}%0A*Plan:* ${activePlan.planName}%0A*Check-In:* ${formatBEDate(checkIn).full} (02:00 PM)%0A*Check-Out:* ${formatBEDate(checkOut).full} (11:00 AM)%0A*Nights:* ${nights}%0A*Guests:* ${guests.adults} Adults, ${guests.children} Children (${guests.rooms} Room)%0A*Total Payable:* ₹${checkoutTotal.toLocaleString("en-IN")}%0A*GSTIN:* ${checkoutForm.gstNumber || "N/A"}%0A*Special Requests:* ${checkoutForm.specialRequests || "None"}`;
+    const text = `*HOTEL NIVASA RESERVATION INQUIRY*%0A%0A*Guest Name:* ${checkoutForm.title} ${checkoutForm.firstName} ${checkoutForm.lastName}%0A*Phone:* ${checkoutForm.phone}%0A*Email:* ${checkoutForm.email}%0A*Location:* ${checkoutForm.city}, ${checkoutForm.state}, ${checkoutForm.country}%0A*Room:* ${activePlan.roomName}%0A*Plan:* ${activePlan.planName}%0A*Check-In:* ${formatBEDate(checkIn).full} (02:00 PM)%0A*Check-Out:* ${formatBEDate(checkOut).full} (11:00 AM)%0A*Nights:* ${nights}%0A*Guests:* ${guests.adults} Adults, ${guests.children} Children (${guests.rooms} Room)%0A*Total Payable:* ₹${checkoutTotal.toLocaleString("en-IN")}%0A*Guest GSTIN:* ${checkoutForm.gstNumber || "N/A"}%0A*Hotel GSTIN:* ${taxSettings.hotelGstin || "Not available"}%0A*Special Requests:* ${checkoutForm.specialRequests || "None"}`;
     window.open(`https://wa.me/918778085139?text=${text}`, "_blank");
   };
 
@@ -1293,10 +1325,37 @@ export default function App() {
                 </div>
               )}
 
-              <div className="co-price-row">
-                <span>Taxes</span>
-                <span>₹{checkoutTaxes.toLocaleString("en-IN")}</span>
-              </div>
+              {checkoutTaxSplits.length > 0 ? (
+                <>
+                  <div className="co-price-row">
+                    <span>
+                      {taxSettings.presentationLabel} ({checkoutGstRate}%)
+                    </span>
+                  </div>
+                  {checkoutTaxSplits.map((split) => (
+                    <div className="co-price-row" key={split.name}>
+                      <span>
+                        {split.name} (
+                        {((checkoutGstRate * split.rate) / 100).toLocaleString("en-IN")}%)
+                      </span>
+                      <span>₹{split.amount.toLocaleString("en-IN")}</span>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <div className="co-price-row">
+                  <span>
+                    {taxSettings.presentationLabel} ({checkoutGstRate}%)
+                  </span>
+                  <span>₹{checkoutTaxes.toLocaleString("en-IN")}</span>
+                </div>
+              )}
+              {taxSettings.hotelGstin && (
+                <div className="co-price-row">
+                  <span>Hotel GSTIN</span>
+                  <span>{taxSettings.hotelGstin}</span>
+                </div>
+              )}
 
               <div className="co-price-row total">
                 <span>Total Payable</span>
@@ -2599,10 +2658,27 @@ export default function App() {
                   </div>
                 )}
 
-                <div className="be-price-row">
-                  <span>Taxes & Fees (12% GST)</span>
-                  <span>₹{taxes.toLocaleString("en-IN")}</span>
-                </div>
+                {taxSplits.length > 0 ? (
+                  <>
+                    <div className="be-price-row">
+                      <span>{taxLabel}</span>
+                    </div>
+                    {taxSplits.map((split) => (
+                      <div className="be-price-row" key={split.name}>
+                        <span>
+                          {split.name} (
+                          {(((gstRate ?? 0) * split.rate) / 100).toLocaleString("en-IN")}%)
+                        </span>
+                        <span>₹{split.amount.toLocaleString("en-IN")}</span>
+                      </div>
+                    ))}
+                  </>
+                ) : (
+                  <div className="be-price-row">
+                    <span>{taxLabel}</span>
+                    <span>₹{taxes.toLocaleString("en-IN")}</span>
+                  </div>
+                )}
 
                 <div className="be-price-row total">
                   <span>TOTAL PAYABLE</span>
