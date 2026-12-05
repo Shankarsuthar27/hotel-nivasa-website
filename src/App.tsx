@@ -342,6 +342,8 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [checkIn, setCheckIn] = useState("2026-11-19");
   const [checkOut, setCheckOut] = useState("2026-11-20");
+  const checkInDateInputRef = useRef<HTMLInputElement>(null);
+  const checkOutDateInputRef = useRef<HTMLInputElement>(null);
   const [guestOpen, setGuestOpen] = useState(false);
   const [beGuestOpen, setBeGuestOpen] = useState(false);
   const [bookingSummaryOpen, setBookingSummaryOpen] = useState(false);
@@ -2262,47 +2264,52 @@ export default function App() {
             </div>
 
             {/* Check-In */}
-            <label className="be-bar-item">
+            <label className="be-bar-item be-date-item">
               <Icon name="calendar" size={18} />
               <div>
                 <span className="be-bar-label">Check-In</span>
                 <input
+                  ref={checkInDateInputRef}
                   type="date"
                   value={checkIn}
+                  onFocus={() => {
+                    setBeGuestOpen(false);
+                    setPromoOpen(false);
+                  }}
                   onChange={(e) => updateDates(e.target.value, undefined)}
                 />
               </div>
             </label>
 
             {/* Check-Out */}
-            <label className="be-bar-item">
+            <label className="be-bar-item be-date-item">
               <Icon name="calendar" size={18} />
               <div>
                 <span className="be-bar-label">Check-Out</span>
                 <input
+                  ref={checkOutDateInputRef}
                   type="date"
                   min={checkIn}
                   value={checkOut}
+                  onFocus={() => {
+                    setBeGuestOpen(false);
+                    setPromoOpen(false);
+                  }}
                   onChange={(e) => updateDates(undefined, e.target.value)}
                 />
               </div>
             </label>
 
             {/* Rooms & Guests Picker matching Image 2 */}
-            <div className="be-bar-item" style={{ position: "relative" }}>
+            <div className="be-bar-item be-guests-item">
               <button
-                style={{
-                  background: "none",
-                  border: "none",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  cursor: "pointer",
-                  padding: 0,
-                  fontFamily: "inherit",
-                  textAlign: "left",
+                className="be-guests-trigger"
+                onClick={() => {
+                  checkInDateInputRef.current?.blur();
+                  checkOutDateInputRef.current?.blur();
+                  setPromoOpen(false);
+                  setBeGuestOpen((open) => !open);
                 }}
-                onClick={() => setBeGuestOpen(!beGuestOpen)}
                 aria-expanded={beGuestOpen}
               >
                 <Icon name="users" size={18} />
@@ -2388,19 +2395,15 @@ export default function App() {
             </div>
 
             {/* Promo Code matching Image 1 */}
-            <div className="be-bar-item" style={{ position: "relative" }}>
+            <div className="be-bar-item be-promo-item">
               <button
-                style={{
-                  background: "none",
-                  border: "none",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  cursor: "pointer",
-                  padding: 0,
-                  fontFamily: "inherit",
+                className="be-promo-trigger"
+                onClick={() => {
+                  checkInDateInputRef.current?.blur();
+                  checkOutDateInputRef.current?.blur();
+                  setBeGuestOpen(false);
+                  setPromoOpen((open) => !open);
                 }}
-                onClick={() => setPromoOpen(!promoOpen)}
               >
                 <Icon name="tag" size={16} />
                 <span className="be-bar-val" style={{ color: promoApplied ? "#15803d" : "#475569" }}>
