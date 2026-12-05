@@ -2475,7 +2475,7 @@ export default function App() {
                   <span className="be-bar-label" style={{ marginBottom: "6px" }}>Promo Code</span>
                   <input
                     type="text"
-                    placeholder="Enter NIVASA10"
+                    placeholder="Enter code"
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                   />

@@ -1790,14 +1790,14 @@ footer {
 }
 
 .be-brand img {
-  height: 42px;
+  height: 44px;
   width: auto;
   object-fit: contain;
 }
 
 .be-brand-text h1 {
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 20px;
   margin: 0;
   color: var(--navy);
   font-weight: 600;
@@ -1840,7 +1840,7 @@ footer {
 .be-search-bar {
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
-  padding: 12px 28px;
+  padding: 14px 28px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1857,7 +1857,7 @@ footer {
   gap: 10px;
   position: relative;
   cursor: pointer;
-  min-height: 52px;
+  min-height: 56px;
   box-sizing: border-box;
 }
 
@@ -1871,7 +1871,7 @@ footer {
 
 .be-bar-label {
   display: block;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #64748b;
@@ -1879,7 +1879,7 @@ footer {
 }
 
 .be-bar-val {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #0f172a;
   white-space: nowrap;
@@ -1887,7 +1887,7 @@ footer {
 
 .be-bar-item input[type="date"] {
   border: none;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #0f172a;
   outline: none;
@@ -2030,16 +2030,16 @@ footer {
   background: #e8f0fe;
   border: 1px solid #d2e3fc;
   border-radius: 8px;
-  padding: 12px 18px;
-  margin: 20px auto 0;
-  max-width: 1220px;
-  width: calc(100% - 40px);
+  padding: 14px 20px;
+  margin: 22px auto 0;
+  max-width: 1320px;
+  width: calc(100% - 48px);
   box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 12px;
   color: #1a73e8;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .be-banner strong {
@@ -2048,12 +2048,12 @@ footer {
 
 /* Main Layout */
 .be-layout {
-  max-width: 1220px;
-  width: calc(100% - 40px);
-  margin: 24px auto 60px;
+  max-width: 1320px;
+  width: calc(100% - 48px);
+  margin: 26px auto 64px;
   display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 28px;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 30px;
   align-items: start;
   box-sizing: border-box;
 }
@@ -2062,7 +2062,7 @@ footer {
 .be-rooms-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
 .be-room-card {
@@ -2075,13 +2075,13 @@ footer {
 
 .be-room-main {
   display: flex;
-  gap: 20px;
-  padding: 20px;
+  gap: 22px;
+  padding: 22px;
 }
 
 .be-room-img {
-  width: 220px;
-  height: 155px;
+  width: 240px;
+  height: 170px;
   border-radius: 8px;
   object-fit: cover;
   flex-shrink: 0;
@@ -2100,7 +2100,7 @@ footer {
 }
 
 .be-room-title {
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 700;
   color: #1e293b;
   margin: 0;
@@ -2109,7 +2109,7 @@ footer {
 .be-available-badge {
   background: #ebfbee;
   color: #2b8a3e;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   padding: 3px 8px;
   border-radius: 4px;
@@ -2117,13 +2117,13 @@ footer {
 }
 
 .be-room-specs {
-  font-size: 12px;
+  font-size: 13px;
   color: #64748b;
   margin-bottom: 8px;
 }
 
 .be-room-desc {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: #475569;
   line-height: 1.5;
   margin: 0 0 12px;
@@ -2138,8 +2138,8 @@ footer {
 .be-pill {
   background: #f1f5f9;
   color: #475569;
-  font-size: 11px;
-  padding: 3px 8px;
+  font-size: 12px;
+  padding: 4px 9px;
   border-radius: 4px;
 }
 
@@ -2150,7 +2150,7 @@ footer {
 }
 
 .be-plan-section-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
@@ -2162,7 +2162,7 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
+  padding: 16px 22px;
   border-top: 1px solid #f1f5f9;
   transition: background 0.15s;
 }
@@ -2172,7 +2172,7 @@ footer {
 }
 
 .be-plan-name {
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   color: #1e293b;
 }
@@ -2188,21 +2188,21 @@ footer {
 }
 
 .be-original-price {
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: #94a3b8;
   text-decoration: line-through;
   margin-right: 6px;
 }
 
 .be-current-price {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: #0f172a;
 }
 
 .be-price-note {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: #64748b;
   margin-top: 2px;
 }
@@ -2212,8 +2212,8 @@ footer {
   color: white;
   border: none;
   border-radius: 6px;
-  padding: 8px 20px;
-  font-size: 12.5px;
+  padding: 9px 22px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
@@ -2234,7 +2234,7 @@ footer {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  padding: 22px;
+  padding: 24px;
   position: sticky;
   top: 90px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
@@ -2260,7 +2260,7 @@ footer {
 
 .be-date-col small {
   display: block;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   color: #94a3b8;
   letter-spacing: 0.08em;
@@ -2270,13 +2270,13 @@ footer {
 
 .be-date-col strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   color: #1e293b;
   font-weight: 700;
 }
 
 .be-date-col span {
-  font-size: 11px;
+  font-size: 12px;
   color: #64748b;
 }
 
@@ -2300,7 +2300,7 @@ footer {
 }
 
 .be-guest-summary {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #1e293b;
   margin-bottom: 14px;
@@ -2335,13 +2335,13 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: 14px;
   color: #475569;
   margin-bottom: 8px;
 }
 
 .be-price-row.total {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
   color: #0f172a;
   border-top: 1px solid #e2e8f0;
@@ -2352,7 +2352,7 @@ footer {
 .be-checkout-button {
   width: 100%;
   margin-top: 18px;
-  padding: 13px;
+  padding: 14px;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 700;
@@ -3024,7 +3024,7 @@ footer {
 }
 
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .be-layout {
     grid-template-columns: 1fr;
   }
