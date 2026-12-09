@@ -372,6 +372,9 @@ export default function App() {
       if (path.includes("/availability") || hash === "#availability") {
         return "/availability";
       }
+      if (path === "/visit-us-on") {
+        return path;
+      }
       if (localLandingPages[path]) {
         return path;
       }
@@ -551,6 +554,7 @@ export default function App() {
       const isCheckout = path.includes("/checkout") || hash === "#checkout";
       const isAvailability = path.includes("/availability") || hash === "#availability";
       const isLocalPage = Boolean(localLandingPages[normalizedPath]);
+      const isVisitUsPage = normalizedPath === "/visit-us-on";
 
       if (isCheckout) {
         setCurrentRoute("/checkout");
@@ -567,7 +571,7 @@ export default function App() {
       } else if (isAvailability) {
         setCurrentRoute("/availability");
         setBookingOpen(true);
-      } else if (isLocalPage) {
+      } else if (isLocalPage || isVisitUsPage) {
         setCurrentRoute(normalizedPath);
         setBookingOpen(false);
         setCheckoutOpen(false);
@@ -710,6 +714,10 @@ export default function App() {
     if (localPage) {
       title = localPage.title;
       description = localPage.metaDescription;
+    } else if (currentRoute === "/visit-us-on") {
+      title = "Plan Your Visit to Hotel Nivasa | Jalore, Rajasthan";
+      description =
+        "Find Hotel Nivasa on Station Road, Jalore. Get directions, transport information, and contact details for your visit.";
     } else if (currentRoute === "/availability") {
       title = "Check Room Availability & Book Hotel in Jalore | Hotel Nivasa";
       description =
@@ -1512,7 +1520,304 @@ export default function App() {
     ["Experiences", "experiences", "/experiences"],
     ["Gallery", "gallery", "/gallery"],
     ["Location & Contact", "contact", "/contact"],
+    ["Visit Us", "visit-us-on", "/visit-us-on"],
   ];
+
+  if (currentRoute === "/visit-us-on") {
+    return (
+      <main className="visit-us-page">
+        <header className={`site-header ${scrolled || menuOpen ? "solid" : ""}`}>
+          <a
+            href="/"
+            className="nav-logo"
+            aria-label="Hotel Nivasa home"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToHome();
+            }}
+          >
+            <img src={logoImg} alt="Hotel Nivasa" />
+          </a>
+          <nav className={menuOpen ? "open" : ""} aria-label="Main navigation">
+            {navItems.map(([label, target, path]) => (
+              <a
+                key={target}
+                href={path}
+                aria-current={path === "/visit-us-on" ? "page" : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (path === "/visit-us-on") {
+                    navigateToLocalPage(path);
+                  } else {
+                    navigateToSection(target);
+                  }
+                }}
+              >
+                {label}
+              </a>
+            ))}
+            <a
+              href="/availability"
+              className="mobile-reserve"
+              aria-label="Book Hotel in Jalore"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToAvailability();
+              }}
+            >
+              Reserve now
+            </a>
+          </nav>
+          <a
+            href="/availability"
+            className="reserve-button"
+            aria-label="Book Hotel in Jalore"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToAvailability();
+            }}
+          >
+            Reserve now
+          </a>
+          <button
+            className="menu-button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <Icon name={menuOpen ? "close" : "menu"} />
+          </button>
+        </header>
+
+        <section className="visit-hero">
+          <div
+            className="visit-hero-image"
+            style={{ backgroundImage: `url("${photos.hero}")` }}
+            aria-hidden="true"
+          />
+          <div className="visit-hero-overlay" />
+          <div className="visit-hero-content">
+            <p className="eyebrow light">Your welcome begins in Jalore</p>
+            <h1>Come find your way to Nivasa.</h1>
+            <p>
+              A gracious Marwari welcome awaits on Station Road, in the heart of Jalore.
+              We look forward to having you with us.
+            </p>
+            <div className="visit-hero-actions">
+              <a
+                className="primary-button"
+                href="https://maps.app.goo.gl/PW3ZuWLj1UmNFmqz8"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get directions <Icon name="arrow" size={18} />
+              </a>
+              <a
+                className="text-link light"
+                href="/availability"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToAvailability();
+                }}
+              >
+                Book your stay <Icon name="arrow" size={18} />
+              </a>
+            </div>
+          </div>
+          <div className="visit-hero-caption">
+            <Icon name="pin" size={16} />
+            <span>Station Road · Jalore, Rajasthan</span>
+          </div>
+        </section>
+
+        <section className="visit-location section">
+          <div className="visit-section-heading">
+            <p className="eyebrow">A central Jalore address</p>
+            <h2>Easy to find.<br />A pleasure to arrive.</h2>
+            <p>
+              Settle into a quiet, welcoming stay with the city and the wider Jalore district
+              close at hand.
+            </p>
+          </div>
+          <div className="visit-location-grid">
+            <div className="visit-address-card">
+              <span className="visit-card-kicker">Hotel Nivasa</span>
+              <h3>We’re here to welcome you</h3>
+              <address>
+                Plot No. 12, Station Road, Mudtra Sili
+                <br />
+                Shivaji Nagar (Near High School)
+                <br />
+                Jalor, Rajasthan 343001
+              </address>
+              <p className="visit-plus-code">Plus Code: 8JXJ+PC Jalor, Rajasthan</p>
+              <div className="visit-contact-links">
+                <a href="tel:+918778085139">Call +91 87780 85139</a>
+                <a href="mailto:info@hotelnivasa.com">Email the hotel</a>
+              </div>
+              <a
+                className="visit-map-link"
+                href="https://maps.app.goo.gl/PW3ZuWLj1UmNFmqz8"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open in Google Maps <Icon name="arrow" size={17} />
+              </a>
+            </div>
+            <div className="visit-map-card">
+              <iframe
+                title="Map showing Hotel Nivasa in Jalore"
+                src="https://maps.google.com/maps?q=25.3493262,72.6310398+(HOTEL+NIVASA)&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <span className="visit-map-label">
+                <Icon name="pin" size={15} /> Hotel Nivasa, Jalore
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section className="visit-arrivals section">
+          <div className="visit-section-heading centered">
+            <p className="eyebrow">Getting here</p>
+            <h2>Choose your way to Jalore</h2>
+            <p>Arriving by rail, air, or road? Our team is happy to help you plan the final leg.</p>
+          </div>
+          <div className="visit-arrival-grid">
+            <article className="visit-arrival-card">
+              <Icon name="train" size={26} />
+              <span className="visit-card-kicker">By rail</span>
+              <h3>Jalore Railway Station</h3>
+              <p>Just minutes from the hotel. Call us if you need help arranging onward transport.</p>
+            </article>
+            <article className="visit-arrival-card">
+              <Icon name="plane" size={26} />
+              <span className="visit-card-kicker">By air</span>
+              <h3>Jodhpur Airport</h3>
+              <p>A regional air connection for Jalore, followed by a road journey to the hotel.</p>
+            </article>
+            <article className="visit-arrival-card">
+              <Icon name="compass" size={26} />
+              <span className="visit-card-kicker">By road</span>
+              <h3>Connected across Marwar</h3>
+              <p>Reach Station Road via NH-325 and regional routes linking Jalore with nearby towns.</p>
+            </article>
+          </div>
+          <div className="visit-nearby">
+            <span>Well placed for journeys to</span>
+            <p>Ahore <i /> Takhatgarh <i /> Bhinmal <i /> Sanchore</p>
+          </div>
+        </section>
+
+        <section className="visit-arrival-note">
+          <div>
+            <p className="eyebrow light">Make yourself at home</p>
+            <h2>We’ll be ready when you arrive.</h2>
+            <p>Check-in is from 2:00 PM and check-out is by 11:00 AM.</p>
+          </div>
+          <div className="visit-arrival-actions">
+            <a
+              className="primary-button"
+              href="/availability"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToAvailability();
+              }}
+            >
+              Reserve your room <Icon name="arrow" size={18} />
+            </a>
+            <a href="tel:+918778085139">Questions? Call +91 87780 85139</a>
+          </div>
+        </section>
+
+        <footer>
+          <div className="footer-brand">
+            <img src={logoImg} alt="Hotel Nivasa" />
+            <p>Where the gracious spirit of Marwar meets the quiet comforts of today.</p>
+          </div>
+          <div className="footer-links">
+            <div>
+              <h3>Explore</h3>
+              {navItems.slice(0, 4).map(([label, target, path]) => (
+                <a
+                  key={target}
+                  href={path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (path === "/visit-us-on") {
+                      navigateToLocalPage(path);
+                    } else {
+                      navigateToSection(target);
+                    }
+                  }}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div>
+              <h3>Nearby Destinations</h3>
+              {[
+                ["Hotel Near Ahore", "/hotel-near-ahore"],
+                ["Hotel Near Bhinmal", "/hotel-near-bhinmal"],
+                ["Hotel Near Sanchore", "/hotel-near-sanchore"],
+                ["Hotel Near Takhatgarh", "/hotel-near-takhatgarh"],
+              ].map(([label, slug]) => (
+                <a
+                  key={slug}
+                  href={slug}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToLocalPage(slug);
+                  }}
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <a href="tel:+918778085139">+91 87780 85139</a>
+              <a href="mailto:info@hotelnivasa.com">info@hotelnivasa.com</a>
+              <span>Check-in: 2:00 PM</span>
+              <span>Check-out: 11:00 AM</span>
+            </div>
+            <div>
+              <h3>Visit</h3>
+              <span>
+                Plot No. 12, Station Road
+                <br />
+                Shivaji Nagar, Mudtra Sili
+                <br />
+                Jalor, Rajasthan 343001
+              </span>
+              <a
+                href="https://maps.app.goo.gl/PW3ZuWLj1UmNFmqz8"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Google Maps Location
+              </a>
+              <a
+                href="/visit-us-on"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToLocalPage("/visit-us-on");
+                }}
+              >
+                Plan Your Visit
+              </a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© 2026 Hotel Nivasa. All rights reserved.</span>
+            <span>Photography via Unsplash</span>
+          </div>
+        </footer>
+      </main>
+    );
+  }
 
   return (
     <main>
@@ -1535,7 +1840,11 @@ export default function App() {
               href={path}
               onClick={(e) => {
                 e.preventDefault();
-                navigateToSection(target);
+                if (path === "/visit-us-on") {
+                  navigateToLocalPage(path);
+                } else {
+                  navigateToSection(target);
+                }
               }}
             >
               {label}
