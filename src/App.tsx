@@ -17,6 +17,7 @@ import {
   subscribeToTaxSettings,
   type TaxSettings,
 } from "./services/taxService";
+import { saveConfirmedBookingToFirestore } from "./services/reservationsService";
 
 const photos = {
   hero: "https://images.unsplash.com/photo-1694366454450-7979697bab21?auto=format&fit=crop&w=2000&q=88",
@@ -479,7 +480,9 @@ export default function App() {
     guestName: string;
     email?: string;
     phone?: string;
+    firestoreSynced?: boolean;
   } | null>(null);
+  const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
   const bookingRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -877,7 +880,7 @@ export default function App() {
       return;
     }
     const text = `*HOTEL NIVASA RESERVATION REQUEST*%0A%0A*Guest Name:* ${guestForm.name}%0A*Phone:* ${guestForm.phone}%0A*Email:* ${guestForm.email || "Not provided"}%0A*Room:* ${selectedPlan?.roomName}%0A*Plan:* ${selectedPlan?.planName}%0A*Check-In:* ${formatBEDate(checkIn).full} (02:00 PM)%0A*Check-Out:* ${formatBEDate(checkOut).full} (11:00 AM)%0A*Nights:* ${nights}%0A*Guests:* ${guests.adults} Adults, ${guests.children} Children (${guests.rooms} Room)%0A*Total Payable:* ₹${totalPayable.toLocaleString("en-IN")}%0A*Special Requests:* ${guestForm.notes || "None"}`;
-    window.open(`https://wa.me/918778085139?text=${text}`, "_blank");
+    window.open(`https://wa.me/916380430071?text=${text}`, "_blank");
     setConfirmedBooking({
       bookingId: `NIV-${Math.floor(100000 + Math.random() * 900000)}`,
       roomName: selectedPlan?.roomName || "",
@@ -889,20 +892,67 @@ export default function App() {
     });
   };
 
-  const handleHotelConfirm = (e: React.FormEvent) => {
+  const handleHotelConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!guestForm.name || !guestForm.phone) {
       alert("Please provide your name and phone number.");
       return;
     }
+    const bookingId = `NIV-${Math.floor(100000 + Math.random() * 900000)}`;
+    const matchedRoom = bookingRooms.find((r) => r.id === selectedPlan?.roomId) || bookingRooms[0];
+    const nameParts = guestForm.name.trim().split(/\s+/);
+    const firstName = nameParts[0] || "Guest";
+    const lastName = nameParts.slice(1).join(" ") || "-";
+    const ratePlanCode = selectedPlan?.planId.split("-")[0] || "BSC";
+
+    setIsSubmittingBooking(true);
+    const result = await saveConfirmedBookingToFirestore({
+      bookingId,
+      roomTypeId: matchedRoom.firestoreId,
+      roomTypeName: matchedRoom.pmsName,
+      roomTypeCode: matchedRoom.code,
+      displayRoomName: matchedRoom.name,
+      planId: selectedPlan?.planId || matchedRoom.plans[0].id,
+      planName: selectedPlan?.planName || matchedRoom.plans[0].name,
+      ratePlanCode,
+      baseRatePerNight: selectedPlan?.price || matchedRoom.basePrice,
+      checkInDate: checkIn,
+      checkOutDate: checkOut,
+      nights,
+      adults: guests.adults,
+      children: guests.children,
+      roomsCount: guests.rooms,
+      totalRoomCharges: netTariff,
+      discountAmount: discount,
+      taxAmount: taxes,
+      totalAmount: totalPayable,
+      promoCode: promoApplied ? promoInput.trim().toUpperCase() || "NIVASA10" : "",
+      guest: {
+        title: "Mr.",
+        firstName,
+        lastName,
+        email: guestForm.email,
+        phone: guestForm.phone,
+        dob: "",
+        country: "India",
+        city: "",
+        state: "",
+        pincode: "",
+        gstNumber: "",
+        specialRequests: guestForm.notes,
+      },
+    });
+    setIsSubmittingBooking(false);
+
     setConfirmedBooking({
-      bookingId: `NIV-${Math.floor(100000 + Math.random() * 900000)}`,
+      bookingId,
       roomName: selectedPlan?.roomName || "",
       planName: selectedPlan?.planName || "",
       checkIn,
       checkOut,
       total: totalPayable,
       guestName: guestForm.name,
+      firestoreSynced: result.savedToFirestore,
     });
   };
 
@@ -932,8 +982,9 @@ export default function App() {
   const checkoutTaxSplits = splitTaxAmount(checkoutTaxes, taxSettings.splits);
   const checkoutEmi = Math.round(checkoutTotal / 12);
 
-  const handleCheckoutSubmit = (e: React.FormEvent) => {
+  const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmittingBooking) return;
     if (!checkoutForm.firstName.trim() || !checkoutForm.lastName.trim()) {
       alert("Please provide your first and last name.");
       return;
@@ -948,6 +999,48 @@ export default function App() {
     }
 
     const bookingId = `NIV-${Math.floor(100000 + Math.random() * 900000)}`;
+    const matchedRoom = bookingRooms.find((r) => r.id === activePlan.roomId) || bookingRooms[0];
+    const ratePlanCode = activePlan.planId.split("-")[0] || "BSC";
+
+    setIsSubmittingBooking(true);
+    const result = await saveConfirmedBookingToFirestore({
+      bookingId,
+      roomTypeId: matchedRoom.firestoreId,
+      roomTypeName: matchedRoom.pmsName,
+      roomTypeCode: matchedRoom.code,
+      displayRoomName: activePlan.roomName,
+      planId: activePlan.planId,
+      planName: activePlan.planName,
+      ratePlanCode,
+      baseRatePerNight: activePlan.price,
+      checkInDate: checkIn,
+      checkOutDate: checkOut,
+      nights,
+      adults: guests.adults,
+      children: guests.children,
+      roomsCount: guests.rooms,
+      totalRoomCharges: checkoutNet,
+      discountAmount: checkoutDiscount,
+      taxAmount: checkoutTaxes,
+      totalAmount: checkoutTotal,
+      promoCode: promoApplied ? promoInput.trim().toUpperCase() || "NIVASA10" : "",
+      guest: {
+        title: checkoutForm.title,
+        firstName: checkoutForm.firstName.trim(),
+        lastName: checkoutForm.lastName.trim(),
+        email: checkoutForm.email.trim(),
+        phone: checkoutForm.phone.trim(),
+        dob: checkoutForm.dob,
+        country: checkoutForm.country,
+        city: checkoutForm.city.trim(),
+        state: checkoutForm.state.trim(),
+        pincode: checkoutForm.pincode.trim(),
+        gstNumber: checkoutForm.gstNumber.trim(),
+        specialRequests: checkoutForm.specialRequests.trim(),
+      },
+    });
+    setIsSubmittingBooking(false);
+
     setConfirmedBooking({
       bookingId,
       roomName: activePlan.roomName,
@@ -958,12 +1051,13 @@ export default function App() {
       guestName: `${checkoutForm.title} ${checkoutForm.firstName} ${checkoutForm.lastName}`.trim(),
       email: checkoutForm.email,
       phone: checkoutForm.phone,
+      firestoreSynced: result.savedToFirestore,
     });
   };
 
   const handleCheckoutWhatsApp = () => {
     const text = `*HOTEL NIVASA RESERVATION INQUIRY*%0A%0A*Guest Name:* ${checkoutForm.title} ${checkoutForm.firstName} ${checkoutForm.lastName}%0A*Phone:* ${checkoutForm.phone}%0A*Email:* ${checkoutForm.email}%0A*Location:* ${checkoutForm.city}, ${checkoutForm.state}, ${checkoutForm.country}%0A*Room:* ${activePlan.roomName}%0A*Plan:* ${activePlan.planName}%0A*Check-In:* ${formatBEDate(checkIn).full} (02:00 PM)%0A*Check-Out:* ${formatBEDate(checkOut).full} (11:00 AM)%0A*Nights:* ${nights}%0A*Guests:* ${guests.adults} Adults, ${guests.children} Children (${guests.rooms} Room)%0A*Total Payable:* ₹${checkoutTotal.toLocaleString("en-IN")}%0A*Guest GSTIN:* ${checkoutForm.gstNumber || "N/A"}%0A*Hotel GSTIN:* ${taxSettings.hotelGstin || "Not available"}%0A*Special Requests:* ${checkoutForm.specialRequests || "None"}`;
-    window.open(`https://wa.me/918778085139?text=${text}`, "_blank");
+    window.open(`https://wa.me/916380430071?text=${text}`, "_blank");
   };
 
   // Dedicated WelcomHeritage Checkout Page matching uploaded reference
@@ -1237,9 +1331,9 @@ export default function App() {
                 <button
                   type="submit"
                   className="co-confirm-button"
-                  disabled={!checkoutForm.agreeTerms || !checkoutForm.agreeCancellation}
+                  disabled={!checkoutForm.agreeTerms || !checkoutForm.agreeCancellation || isSubmittingBooking}
                 >
-                  Confirm & Pay
+                  {isSubmittingBooking ? "Confirming Booking..." : "Confirm & Pay"}
                 </button>
 
                 <div className="co-guarantee-note">
@@ -1252,7 +1346,7 @@ export default function App() {
                     className="co-whatsapp-action-btn"
                     onClick={handleCheckoutWhatsApp}
                   >
-                    💬 Or Confirm Directly with Front Desk on WhatsApp (+91 87780 85139)
+                    💬 Or Confirm Directly with Front Desk on WhatsApp (+91 63804 30071)
                   </button>
                 </div>
               </form>
@@ -1435,9 +1529,9 @@ export default function App() {
             type="submit"
             form="checkout-form"
             className="co-mobile-pay-button"
-            disabled={!checkoutForm.agreeTerms || !checkoutForm.agreeCancellation}
+            disabled={!checkoutForm.agreeTerms || !checkoutForm.agreeCancellation || isSubmittingBooking}
           >
-            Pay Now
+            {isSubmittingBooking ? "Confirming..." : "Pay Now"}
           </button>
         </div>
 
@@ -1652,7 +1746,7 @@ export default function App() {
               </address>
               <p className="visit-plus-code">Plus Code: 8JXJ+PC Jalor, Rajasthan</p>
               <div className="visit-contact-links">
-                <a href="tel:+918778085139">Call +91 87780 85139</a>
+                <a href="tel:+916380430071">Call +91 63804 30071</a>
                 <a href="mailto:info@hotelnivasa.com">Email the hotel</a>
               </div>
               <a
@@ -1727,7 +1821,7 @@ export default function App() {
             >
               Reserve your room <Icon name="arrow" size={18} />
             </a>
-            <a href="tel:+918778085139">Questions? Call +91 87780 85139</a>
+            <a href="tel:+916380430071">Questions? Call +91 63804 30071</a>
           </div>
         </section>
 
@@ -1778,7 +1872,7 @@ export default function App() {
             </div>
             <div>
               <h3>Contact</h3>
-              <a href="tel:+918778085139">+91 87780 85139</a>
+              <a href="tel:+916380430071">+91 63804 30071</a>
               <a href="mailto:info@hotelnivasa.com">info@hotelnivasa.com</a>
               <span>Check-in: 2:00 PM</span>
               <span>Check-out: 11:00 AM</span>
@@ -2524,7 +2618,7 @@ export default function App() {
           </div>
           <div>
             <h3>Contact</h3>
-            <a href="tel:+918778085139">+91 87780 85139</a>
+            <a href="tel:+916380430071">+91 63804 30071</a>
             <a href="mailto:info@hotelnivasa.com">info@hotelnivasa.com</a>
             <span>Check-in: 2:00 PM</span>
             <span>Check-out: 11:00 AM</span>
@@ -3058,7 +3152,7 @@ export default function App() {
                       </div>
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
                         <span>Hotel Contact:</span>
-                        <a href="tel:+918778085139" style={{ color: "var(--navy)", fontWeight: 600 }}>+91 87780 85139</a>
+                        <a href="tel:+916380430071" style={{ color: "var(--navy)", fontWeight: 600 }}>+91 63804 30071</a>
                       </div>
                     </div>
                     <button
