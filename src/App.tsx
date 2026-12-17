@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import logoImg from "./assets/hotel_nivasa_logo_transparent.png";
 import room1Img from "./assets/nivasa-deluxe.jpg";
 import room1Img2 from "./assets/nivasa-deluxe-2.jpg";
+import roomAmenitiesTrayImg from "./assets/nivasa-amenities-tray.jpg";
+import roomBathMirrorImg from "./assets/nivasa-bath-mirror.jpg";
+import roomBathSuiteImg from "./assets/nivasa-bath-suite.jpg";
+import roomTeaServiceImg from "./assets/nivasa-tea-service.jpg";
+import roomRainShowerImg from "./assets/nivasa-rain-shower.jpg";
 import room2Img from "./assets/nivasa-superior.jpg";
 import room3Img from "./assets/nivasa-double-single.jpg";
 import heroLoungeImg from "./assets/hero-lounge.jpg";
@@ -23,6 +28,7 @@ import {
   type TaxSettings,
 } from "./services/taxService";
 import { saveConfirmedBookingToFirestore } from "./services/reservationsService";
+import { HotelRoomBookingCard } from "./components/HotelRoomBookingCard";
 
 const photos = {
   hero: "https://images.unsplash.com/photo-1694366454450-7979697bab21?auto=format&fit=crop&w=2000&q=88",
@@ -32,6 +38,11 @@ const photos = {
     "https://images.unsplash.com/photo-1777707461015-096e3de3604c?auto=format&fit=crop&w=1000&q=85",
   room1: room1Img,
   room1Alt: room1Img2,
+  amenitiesTray: roomAmenitiesTrayImg,
+  bathMirror: roomBathMirrorImg,
+  bathSuite: roomBathSuiteImg,
+  teaService: roomTeaServiceImg,
+  rainShower: roomRainShowerImg,
   room2: room2Img,
   room3: room3Img,
   dining:
@@ -92,7 +103,8 @@ type IconName =
   | "chevron"
   | "check"
   | "tag"
-  | "shield";
+  | "shield"
+  | "expand";
 
 function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -196,6 +208,15 @@ function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       </>
     ),
+    expand: (
+      <>
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m4.5 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
+        />
+      </>
+    ),
   };
   return (
     <svg
@@ -228,6 +249,11 @@ const gallery = [
   },
   { src: photos.room1, category: "chambers", alt: "Nivasa Deluxe King Room at Hotel Nivasa Jalore" },
   { src: photos.room1Alt, category: "chambers", alt: "Nivasa Deluxe Room Interior & Seating at Hotel Nivasa Jalore" },
+  { src: photos.amenitiesTray, category: "chambers", alt: "Hotel Nivasa In-Room Tea Tray & Toiletries Kit" },
+  { src: photos.bathMirror, category: "chambers", alt: "Illuminated LED Vanity Mirror & Washbasin at Hotel Nivasa" },
+  { src: photos.bathSuite, category: "chambers", alt: "Modern Marble En-Suite Bathroom at Hotel Nivasa Jalore" },
+  { src: photos.teaService, category: "chambers", alt: "Complimentary Tea & Glass Carafe Service at Hotel Nivasa" },
+  { src: photos.rainShower, category: "chambers", alt: "Rain Shower & Bath Amenities at Hotel Nivasa Jalore" },
   { src: photos.room2, category: "chambers", alt: "Nivasa Superior Room at Hotel Nivasa Jalore" },
   { src: photos.room3, category: "chambers", alt: "Nivasa Double & Single Bed Family Room at Hotel Nivasa Jalore" },
   { src: photos.dining, category: "dining", alt: "Royal Marwari Dining at Hotel Nivasa Jalore" },
@@ -379,18 +405,26 @@ export default function App() {
   } | null>(null);
 
   const openRoomLightbox = (roomId: string, primaryImage: string, roomName: string) => {
+    const sharedAmenityPhotos = [
+      { src: photos.amenitiesTray, alt: `${roomName} — Complimentary Tea Tray & Hotel Nivasa Toiletries` },
+      { src: photos.teaService, alt: `${roomName} — In-Room Tea & Glass Carafe Service` },
+      { src: photos.bathSuite, alt: `${roomName} — Modern Marble En-Suite Bathroom` },
+      { src: photos.bathMirror, alt: `${roomName} — Illuminated LED Vanity Mirror` },
+      { src: photos.rainShower, alt: `${roomName} — Rain Shower & Bath Dispensers` },
+    ];
     if (roomId === "deluxe") {
       setLightbox({
         items: [
           { src: primaryImage, alt: `${roomName} — King Bed & Wardrobe at Hotel Nivasa Jalore` },
           { src: photos.room1Alt, alt: `${roomName} — Full Room View & Lounge Chair at Hotel Nivasa Jalore` },
+          ...sharedAmenityPhotos,
         ],
         index: 0,
       });
       return;
     }
     setLightbox({
-      items: [{ src: primaryImage, alt: `${roomName} at Hotel Nivasa Jalore` }],
+      items: [{ src: primaryImage, alt: `${roomName} at Hotel Nivasa Jalore` }, ...sharedAmenityPhotos],
       index: 0,
     });
   };
@@ -2398,6 +2432,11 @@ export default function App() {
                     alt={`${room.name} (${room.bed}) at Hotel Nivasa Jalore`}
                     loading="lazy"
                   />
+                  <div className="room-hover-overlay" aria-hidden="true">
+                    <button type="button" className="expand-icon-btn" tabIndex={-1}>
+                      <Icon name="expand" size={20} />
+                    </button>
+                  </div>
                   <span>From {room.price} / night</span>
                 </div>
                 <div className="room-content">
@@ -2984,78 +3023,39 @@ export default function App() {
             {/* Left Column: Room Cards */}
             <div className="be-rooms-list">
               {bookingRooms.map((room) => (
-                <article className="be-room-card" key={room.id}>
-                  {/* Room Overview */}
-                  <div className="be-room-main">
-                    <img
-                      className="be-room-img"
-                      src={room.image}
-                      alt={room.name}
-                      role="button"
-                      tabIndex={0}
-                      title="Click to view room photos"
-                      onClick={() => openRoomLightbox(room.id, room.image, room.name)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          openRoomLightbox(room.id, room.image, room.name);
-                        }
-                      }}
-                    />
-                    <div className="be-room-info">
-                      <div className="be-room-header">
-                        <h2 className="be-room-title">{room.name}</h2>
-                        <span className="be-available-badge">{room.badge}</span>
-                      </div>
-                      <div className="be-room-specs">
-                        {room.size} · {room.guests} · {room.view}
-                      </div>
-                      <p className="be-room-desc">{room.description}</p>
-                      <div className="be-amenity-pills">
-                        {room.amenities.map((am) => (
-                          <span className="be-pill" key={am}>
-                            {am}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Rate Plans Table matching Image 1 */}
-                  <div className="be-plans-table">
-                    <div className="be-plan-section-title">Inaugural Offer</div>
-                    {room.plans.map((plan) => {
-                      const isSelected = selectedPlan?.planId === plan.id;
-                      return (
-                        <div className="be-plan-row" key={plan.id}>
-                          <div className="be-plan-name">{plan.name}</div>
-                          <div className="be-plan-right">
-                            <div className="be-price-box">
-                              <div>
-                                <span className="be-original-price">
-                                  ₹{plan.originalPrice.toLocaleString("en-IN")}
-                                </span>
-                                <span className="be-current-price">
-                                  ₹{plan.price.toLocaleString("en-IN")}
-                                </span>
-                              </div>
-                              <span className="be-price-note">
-                                Estimate for 1 room / night
-                                {plan.extraAdult ? ` · Extra Adult ₹${plan.extraAdult.toLocaleString("en-IN")}` : ""}
-                              </span>
-                            </div>
-                            <button
-                              className={`be-select-btn ${isSelected ? "selected" : ""}`}
-                              onClick={() => togglePlan(room.id, room.name, plan)}
-                            >
-                              {isSelected ? "Selected ✓" : "Select"}
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </article>
+                <HotelRoomBookingCard
+                  key={room.id}
+                  room={{
+                    name: room.name,
+                    image: room.image,
+                    availabilityText: room.badge,
+                    size: room.size,
+                    maxGuests: room.guests,
+                    view: room.view,
+                    description: room.description,
+                    amenities: room.amenities,
+                    deals: room.plans.map((plan) => ({
+                      id: plan.id,
+                      title: plan.name,
+                      originalPrice: plan.originalPrice,
+                      discountedPrice: plan.price,
+                      priceNote: `Estimate for 1 room / night${
+                        plan.extraAdult
+                          ? ` · Extra Adult ₹${plan.extraAdult.toLocaleString("en-IN")}`
+                          : ""
+                      }`,
+                    })),
+                  }}
+                  dealSectionTitle="Inaugural Offer"
+                  selectedDealId={selectedPlan?.planId}
+                  onImageClick={() => openRoomLightbox(room.id, room.image, room.name)}
+                  onSelectDeal={(deal) => {
+                    const matchedPlan = room.plans.find((p) => p.id === deal.id);
+                    if (matchedPlan) {
+                      togglePlan(room.id, room.name, matchedPlan);
+                    }
+                  }}
+                />
               ))}
             </div>
 
