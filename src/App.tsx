@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import logoImg from "./assets/hotel_nivasa_logo_transparent.png";
 import room1Img from "./assets/nivasa-deluxe.jpg";
 import room1Img2 from "./assets/nivasa-deluxe-2.jpg";
+import room1Img3 from "./assets/nivasa-deluxe-3.jpg";
 import roomAmenitiesTrayImg from "./assets/nivasa-amenities-tray.jpg";
 import roomBathMirrorImg from "./assets/nivasa-bath-mirror.jpg";
 import roomBathSuiteImg from "./assets/nivasa-bath-suite.jpg";
@@ -38,6 +39,7 @@ const photos = {
     "https://images.unsplash.com/photo-1777707461015-096e3de3604c?auto=format&fit=crop&w=1000&q=85",
   room1: room1Img,
   room1Alt: room1Img2,
+  room1Alt2: room1Img3,
   amenitiesTray: roomAmenitiesTrayImg,
   bathMirror: roomBathMirrorImg,
   bathSuite: roomBathSuiteImg,
@@ -243,12 +245,33 @@ const defaultRoomCatalog = getDefaultRoomCatalog({
 
 const gallery = [
   {
+    src: heroExteriorImg,
+    category: "architecture",
+    alt: "Hotel Nivasa Exterior Building at Meenakshi Tower, Station Road Jalore",
+  },
+  {
+    src: heroReceptionImg,
+    category: "architecture",
+    alt: "Hotel Nivasa Reception & Lobby Desk in Jalore",
+  },
+  {
+    src: heroLoungeImg,
+    category: "courtyards",
+    alt: "Hotel Nivasa Guest Waiting Lounge & Seating Area",
+  },
+  {
+    src: heroReceptionDeskImg,
+    category: "architecture",
+    alt: "Hotel Nivasa 24-Hour Front Desk & Concierge",
+  },
+  {
     src: photos.hero,
     category: "architecture",
     alt: "Hotel Nivasa luxury heritage hotel in Jalore reflected in tranquil courtyard",
   },
   { src: photos.room1, category: "chambers", alt: "Nivasa Deluxe King Room at Hotel Nivasa Jalore" },
   { src: photos.room1Alt, category: "chambers", alt: "Nivasa Deluxe Room Interior & Seating at Hotel Nivasa Jalore" },
+  { src: photos.room1Alt2, category: "chambers", alt: "Nivasa Deluxe Twin & Family Bed Layout at Hotel Nivasa Jalore" },
   { src: photos.amenitiesTray, category: "chambers", alt: "Hotel Nivasa In-Room Tea Tray & Toiletries Kit" },
   { src: photos.bathMirror, category: "chambers", alt: "Illuminated LED Vanity Mirror & Washbasin at Hotel Nivasa" },
   { src: photos.bathSuite, category: "chambers", alt: "Modern Marble En-Suite Bathroom at Hotel Nivasa Jalore" },
@@ -417,6 +440,7 @@ export default function App() {
         items: [
           { src: primaryImage, alt: `${roomName} — King Bed & Wardrobe at Hotel Nivasa Jalore` },
           { src: photos.room1Alt, alt: `${roomName} — Full Room View & Lounge Chair at Hotel Nivasa Jalore` },
+          { src: photos.room1Alt2, alt: `${roomName} — Twin Bed & Work Desk Layout at Hotel Nivasa Jalore` },
           ...sharedAmenityPhotos,
         ],
         index: 0,
@@ -2343,13 +2367,13 @@ export default function App() {
         <div className="story-images reveal">
           <img
             className="story-main"
-            src={photos.courtyard}
-            alt="Historic Rajasthani courtyard at Hotel Nivasa Jalore"
+            src={heroExteriorImg}
+            alt="Hotel Nivasa Exterior Building on Station Road, Jalore"
           />
           <img
             className="story-detail"
-            src={photos.detail}
-            alt="Ornate sandstone arches at Hotel Nivasa Jalore"
+            src={heroLoungeImg}
+            alt="Hotel Nivasa Reception Lounge & Guest Seating"
           />
           <div className="year-seal">
             <strong>2026</strong>
@@ -2447,7 +2471,11 @@ export default function App() {
                     <span>{room.bed}</span>
                     <span>{room.guests}</span>
                   </div>
-                  <p>{room.view} · High-speed Wi-Fi · Climate control · Artisanal interiors</p>
+                  <p>
+                    {room.view}
+                    {room.id === "family" ? " · Common bathroom" : ""} · High-speed Wi-Fi · Climate
+                    control · Artisanal interiors
+                  </p>
                   <div className="room-actions">
                     <button onClick={() => navigateToAvailability(room.name)}>View details</button>
                     <a

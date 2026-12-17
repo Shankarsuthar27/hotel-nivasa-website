@@ -156,13 +156,13 @@ export function getDefaultRoomCatalog(assets: RoomAssets): RoomCatalogItem[] {
       maxChildren: 2,
       availableCount: 3,
       description:
-        "Ideal for families and traveling companions, featuring one double bed and one single bed with generous lounging room, spacious vanity desk, This room has common bathroom ",
+        "Common bathroom access. Ideal for families and traveling companions, featuring one double bed and one single bed with generous lounging room and a spacious vanity desk.",
       amenities: [
+        "Common Bathroom",
         "1 Double + 1 Single Bed",
         "Wi-Fi Facility",
         "Television",
         "Tea/coffee Maker",
-        "Bottled Water",
         "+5 more",
       ],
       plans: [
