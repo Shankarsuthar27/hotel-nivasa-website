@@ -29,6 +29,14 @@ export interface ConfirmBookingPayload {
   taxAmount: number;
   totalAmount: number;
   promoCode?: string;
+  payment?: {
+    method?: string;
+    status?: "PAID" | "PENDING";
+    reference?: string;
+    razorpayOrderId?: string;
+    razorpayPaymentId?: string;
+    razorpaySignature?: string;
+  };
   guest: {
     title: string;
     firstName: string;
@@ -116,8 +124,12 @@ export async function saveConfirmedBookingToFirestore(
     isTaxInclusive: false,
     isTaxExempt: false,
     billTo: "Guest",
-    paymentMethod: "Online",
-    paymentReference: "Website Direct Payment",
+    paymentMethod: input.payment?.method || "Razorpay",
+    paymentStatus: input.payment?.status || "PAID",
+    paymentReference: input.payment?.reference || input.payment?.razorpayPaymentId || "Website Direct Payment",
+    razorpayOrderId: input.payment?.razorpayOrderId || "",
+    razorpayPaymentId: input.payment?.razorpayPaymentId || "",
+    razorpaySignature: input.payment?.razorpaySignature || "",
     guestName: fullName,
     guestEmail: input.guest.email,
     guestPhone: input.guest.phone,

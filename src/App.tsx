@@ -29,6 +29,11 @@ import {
   type TaxSettings,
 } from "./services/taxService";
 import { saveConfirmedBookingToFirestore } from "./services/reservationsService";
+import {
+  createRazorpayOrder,
+  openRazorpayCheckout,
+  verifyRazorpayPayment,
+} from "./services/razorpayService";
 import { HotelRoomBookingCard } from "./components/HotelRoomBookingCard";
 
 const photos = {
@@ -569,6 +574,7 @@ export default function App() {
     guestName: string;
     email?: string;
     phone?: string;
+    paymentId?: string;
     firestoreSynced?: boolean;
   } | null>(null);
   const [isSubmittingBooking, setIsSubmittingBooking] = useState(false);
@@ -1098,58 +1104,101 @@ export default function App() {
     const bookingId = `NIV-${Math.floor(100000 + Math.random() * 900000)}`;
     const matchedRoom = bookingRooms.find((r) => r.id === activePlan.roomId) || bookingRooms[0];
     const ratePlanCode = activePlan.planId.split("-")[0] || "BSC";
+    const guestFullName = `${checkoutForm.title} ${checkoutForm.firstName} ${checkoutForm.lastName}`.trim();
 
     setIsSubmittingBooking(true);
-    const result = await saveConfirmedBookingToFirestore({
-      bookingId,
-      roomTypeId: matchedRoom.firestoreId,
-      roomTypeName: matchedRoom.pmsName,
-      roomTypeCode: matchedRoom.code,
-      displayRoomName: activePlan.roomName,
-      planId: activePlan.planId,
-      planName: activePlan.planName,
-      ratePlanCode,
-      baseRatePerNight: activePlan.price,
-      checkInDate: checkIn,
-      checkOutDate: checkOut,
-      nights,
-      adults: guests.adults,
-      children: guests.children,
-      roomsCount: guests.rooms,
-      totalRoomCharges: checkoutNet,
-      discountAmount: checkoutDiscount,
-      taxAmount: checkoutTaxes,
-      totalAmount: checkoutTotal,
-      promoCode: promoApplied ? promoInput.trim().toUpperCase() || "NIVASA10" : "",
-      guest: {
-        title: checkoutForm.title,
-        firstName: checkoutForm.firstName.trim(),
-        lastName: checkoutForm.lastName.trim(),
-        email: checkoutForm.email.trim(),
-        phone: checkoutForm.phone.trim(),
-        dob: checkoutForm.dob,
-        country: checkoutForm.country,
-        city: checkoutForm.city.trim(),
-        state: checkoutForm.state.trim(),
-        pincode: checkoutForm.pincode.trim(),
-        gstNumber: checkoutForm.gstNumber.trim(),
-        specialRequests: checkoutForm.specialRequests.trim(),
-      },
-    });
-    setIsSubmittingBooking(false);
+    try {
+      const order = await createRazorpayOrder({
+        amountInRupees: checkoutTotal,
+        currency: "INR",
+        receipt: bookingId,
+        notes: {
+          bookingId,
+          roomName: activePlan.roomName,
+          planName: activePlan.planName,
+          checkIn,
+          checkOut,
+          guestEmail: checkoutForm.email.trim(),
+        },
+      });
 
-    setConfirmedBooking({
-      bookingId,
-      roomName: activePlan.roomName,
-      planName: activePlan.planName,
-      checkIn,
-      checkOut,
-      total: checkoutTotal,
-      guestName: `${checkoutForm.title} ${checkoutForm.firstName} ${checkoutForm.lastName}`.trim(),
-      email: checkoutForm.email,
-      phone: checkoutForm.phone,
-      firestoreSynced: result.savedToFirestore,
-    });
+      const paymentResponse = await openRazorpayCheckout({
+        order,
+        bookingId,
+        description: `${activePlan.roomName} (${activePlan.planName})`,
+        guestName: guestFullName,
+        guestEmail: checkoutForm.email.trim(),
+        guestPhone: checkoutForm.phone.trim(),
+      });
+
+      await verifyRazorpayPayment(paymentResponse);
+
+      const result = await saveConfirmedBookingToFirestore({
+        bookingId,
+        roomTypeId: matchedRoom.firestoreId,
+        roomTypeName: matchedRoom.pmsName,
+        roomTypeCode: matchedRoom.code,
+        displayRoomName: activePlan.roomName,
+        planId: activePlan.planId,
+        planName: activePlan.planName,
+        ratePlanCode,
+        baseRatePerNight: activePlan.price,
+        checkInDate: checkIn,
+        checkOutDate: checkOut,
+        nights,
+        adults: guests.adults,
+        children: guests.children,
+        roomsCount: guests.rooms,
+        totalRoomCharges: checkoutNet,
+        discountAmount: checkoutDiscount,
+        taxAmount: checkoutTaxes,
+        totalAmount: checkoutTotal,
+        promoCode: promoApplied ? promoInput.trim().toUpperCase() || "NIVASA10" : "",
+        payment: {
+          method: "Razorpay",
+          status: "PAID",
+          reference: paymentResponse.razorpay_payment_id,
+          razorpayOrderId: paymentResponse.razorpay_order_id,
+          razorpayPaymentId: paymentResponse.razorpay_payment_id,
+          razorpaySignature: paymentResponse.razorpay_signature,
+        },
+        guest: {
+          title: checkoutForm.title,
+          firstName: checkoutForm.firstName.trim(),
+          lastName: checkoutForm.lastName.trim(),
+          email: checkoutForm.email.trim(),
+          phone: checkoutForm.phone.trim(),
+          dob: checkoutForm.dob,
+          country: checkoutForm.country,
+          city: checkoutForm.city.trim(),
+          state: checkoutForm.state.trim(),
+          pincode: checkoutForm.pincode.trim(),
+          gstNumber: checkoutForm.gstNumber.trim(),
+          specialRequests: checkoutForm.specialRequests.trim(),
+        },
+      });
+
+      setConfirmedBooking({
+        bookingId,
+        roomName: activePlan.roomName,
+        planName: activePlan.planName,
+        checkIn,
+        checkOut,
+        total: checkoutTotal,
+        guestName: guestFullName,
+        email: checkoutForm.email,
+        phone: checkoutForm.phone,
+        paymentId: paymentResponse.razorpay_payment_id,
+        firestoreSynced: result.savedToFirestore,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Payment could not be completed.";
+      if (msg !== "PAYMENT_CANCELLED") {
+        alert(msg);
+      }
+    } finally {
+      setIsSubmittingBooking(false);
+    }
   };
 
   const handleCheckoutWhatsApp = () => {
@@ -1597,7 +1646,7 @@ export default function App() {
 
               {/* Security Seal */}
               <div className="co-trust-badge">
-                <Icon name="shield" size={15} /> 100% Secured by CCAvenue
+                <Icon name="shield" size={15} /> 100% Secured by Razorpay (UPI, Cards, Netbanking, Wallets)
               </div>
             </aside>
           </div>
@@ -1664,9 +1713,15 @@ export default function App() {
                   <span style={{ color: "#0f172a" }}>{confirmedBooking.email || "Email provided"} · {confirmedBooking.phone}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-                  <span style={{ color: "#64748b" }}>Total Amount:</span>
+                  <span style={{ color: "#64748b" }}>Total Paid:</span>
                   <strong style={{ color: "#0f172a", fontSize: "15px" }}>₹{confirmedBooking.total.toLocaleString("en-IN")}</strong>
                 </div>
+                {confirmedBooking.paymentId && (
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
+                    <span style={{ color: "#64748b" }}>Razorpay Payment ID:</span>
+                    <strong style={{ color: "#059669" }}>{confirmedBooking.paymentId}</strong>
+                  </div>
+                )}
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "#64748b" }}>Hotel Address:</span>
                   <span style={{ color: "#0f172a", textAlign: "right", maxWidth: "60%" }}>Station Road, Mudtra Sili, Jalore 343001</span>

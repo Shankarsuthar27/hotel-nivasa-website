@@ -1,0 +1,11 @@
+{
+  "name": "hotel-nivasa-functions",
+  "description": "Firebase Cloud Functions for Razorpay order creation and signature verification",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-functions": "^5.0.0"
+  }
+}
