@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import logoImg from "./assets/hotel_nivasa_logo_transparent.png";
 import room1Img from "./assets/nivasa-deluxe.jpg";
+import room1Img2 from "./assets/nivasa-deluxe-2.jpg";
 import room2Img from "./assets/nivasa-superior.jpg";
 import room3Img from "./assets/nivasa-double-single.jpg";
+import heroLoungeImg from "./assets/hero-lounge.jpg";
+import heroReceptionDeskImg from "./assets/hero-reception-desk.jpg";
+import heroReceptionImg from "./assets/hero-reception.jpg";
+import heroExteriorImg from "./assets/hero-exterior.jpg";
 import {
   getDefaultRoomCatalog,
   subscribeToRoomCatalog,
@@ -26,6 +31,7 @@ const photos = {
   detail:
     "https://images.unsplash.com/photo-1777707461015-096e3de3604c?auto=format&fit=crop&w=1000&q=85",
   room1: room1Img,
+  room1Alt: room1Img2,
   room2: room2Img,
   room3: room3Img,
   dining:
@@ -38,30 +44,34 @@ const photos = {
 
 const heroSlides = [
   {
-    url: "https://images.unsplash.com/photo-1694366454450-7979697bab21?auto=format&fit=crop&w=2000&q=88",
-    title: "Timeless Rajasthani Hospitality",
-    caption: "Suvarnagiri Heritage Sanctuary",
+    url: heroExteriorImg,
+    title: "Hotel Nivasa Exterior, Station Road Jalore",
+    caption: "Meenakshi Tower · Shivaji Nagar, Jalore",
   },
   {
-    url: "https://images.unsplash.com/photo-1596901224267-67ca38199090?auto=format&fit=crop&w=2000&q=88",
-    title: "Sandstone Arches & Courtyards",
-    caption: "Carved Jharokhas & Shaded Patios",
+    url: heroReceptionImg,
+    title: "Hotel Nivasa Reception & Lobby, Jalore",
+    caption: "Warm 24-Hour Front Desk Welcome",
   },
   {
-    url: "https://images.unsplash.com/photo-1636788989843-c1815de9c6ef?auto=format&fit=crop&w=2000&q=88",
-    title: "Golden Dusk Over Suvarnagiri",
-    caption: "Ancient Ramparts of Jalore",
+    url: heroLoungeImg,
+    title: "Hotel Nivasa Guest Lounge",
+    caption: "Modern Comfort & Serene Seating",
   },
   {
-    url: "https://images.unsplash.com/photo-1641803188474-f6e23844b98f?auto=format&fit=crop&w=2000&q=88",
-    title: "Chambers of Royal Comfort",
-    caption: "Grand Chandeliers & Artisanal Craft",
+    url: heroReceptionDeskImg,
+    title: "Hotel Nivasa Concierge & Front Desk",
+    caption: "Station Road, Jalore",
   },
-  {
-    url: "https://images.unsplash.com/photo-1777707461013-f84a2376498e?auto=format&fit=crop&w=2000&q=88",
-    title: "Warm Marwari Welcome",
-    caption: "An Intimate Boutique Sanctuary",
-  },
+ 
+  
+
+  
+
+
+  
+
+  
 ];
 
 type IconName =
@@ -217,6 +227,7 @@ const gallery = [
     alt: "Hotel Nivasa luxury heritage hotel in Jalore reflected in tranquil courtyard",
   },
   { src: photos.room1, category: "chambers", alt: "Nivasa Deluxe King Room at Hotel Nivasa Jalore" },
+  { src: photos.room1Alt, category: "chambers", alt: "Nivasa Deluxe Room Interior & Seating at Hotel Nivasa Jalore" },
   { src: photos.room2, category: "chambers", alt: "Nivasa Superior Room at Hotel Nivasa Jalore" },
   { src: photos.room3, category: "chambers", alt: "Nivasa Double & Single Bed Family Room at Hotel Nivasa Jalore" },
   { src: photos.dining, category: "dining", alt: "Royal Marwari Dining at Hotel Nivasa Jalore" },
@@ -362,7 +373,27 @@ export default function App() {
   const [guests, setGuests] = useState({ adults: 2, children: 0, rooms: 1 });
   const [roomFilter, setRoomFilter] = useState("all");
   const [galleryFilter, setGalleryFilter] = useState("all");
-  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [lightbox, setLightbox] = useState<{
+    items: { src: string; alt: string }[];
+    index: number;
+  } | null>(null);
+
+  const openRoomLightbox = (roomId: string, primaryImage: string, roomName: string) => {
+    if (roomId === "deluxe") {
+      setLightbox({
+        items: [
+          { src: primaryImage, alt: `${roomName} — King Bed & Wardrobe at Hotel Nivasa Jalore` },
+          { src: photos.room1Alt, alt: `${roomName} — Full Room View & Lounge Chair at Hotel Nivasa Jalore` },
+        ],
+        index: 0,
+      });
+      return;
+    }
+    setLightbox({
+      items: [{ src: primaryImage, alt: `${roomName} at Hotel Nivasa Jalore` }],
+      index: 0,
+    });
+  };
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
     if (typeof window !== "undefined") {
       const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
@@ -606,7 +637,10 @@ export default function App() {
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setLightbox(null);
+        if (lightbox !== null) {
+          setLightbox(null);
+          return;
+        }
         if (currentRoute === "/checkout") {
           navigateToAvailability();
         } else if (bookingOpen || currentRoute === "/availability") {
@@ -614,14 +648,19 @@ export default function App() {
         }
         setMenuOpen(false);
       }
-      if (lightbox !== null && event.key === "ArrowRight")
-        setLightbox((lightbox + 1) % filteredGallery.length);
-      if (lightbox !== null && event.key === "ArrowLeft")
-        setLightbox((lightbox - 1 + filteredGallery.length) % filteredGallery.length);
+      if (lightbox !== null && lightbox.items.length > 1 && event.key === "ArrowRight") {
+        setLightbox({ ...lightbox, index: (lightbox.index + 1) % lightbox.items.length });
+      }
+      if (lightbox !== null && lightbox.items.length > 1 && event.key === "ArrowLeft") {
+        setLightbox({
+          ...lightbox,
+          index: (lightbox.index - 1 + lightbox.items.length) % lightbox.items.length,
+        });
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [lightbox, filteredGallery.length, bookingOpen, currentRoute]);
+  }, [lightbox, bookingOpen, currentRoute]);
 
   // Scroll reveal IntersectionObserver to trigger luxurious entrance animations
   useEffect(() => {
@@ -2341,7 +2380,19 @@ export default function App() {
             .filter((room) => roomFilter === "all" || room.category === roomFilter)
             .map((room, index) => (
               <article className={`room-card reveal delay-${(index % 3) + 1}`} key={room.name}>
-                <div className="room-image">
+                <div
+                  className="room-image"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${room.name} photos in full screen`}
+                  onClick={() => openRoomLightbox(room.id, room.image, room.name)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      openRoomLightbox(room.id, room.image, room.name);
+                    }
+                  }}
+                >
                   <img
                     src={room.image}
                     alt={`${room.name} (${room.bed}) at Hotel Nivasa Jalore`}
@@ -2490,7 +2541,7 @@ export default function App() {
             <button
               className="reveal"
               key={item.src}
-              onClick={() => setLightbox(index)}
+              onClick={() => setLightbox({ items: filteredGallery, index })}
               aria-label={`Open image: ${item.alt}`}
             >
               <img src={item.src} alt={item.alt} loading="lazy" />
@@ -2647,7 +2698,7 @@ export default function App() {
         </div>
       </footer>
 
-      {lightbox !== null && filteredGallery[lightbox] && (
+      {lightbox !== null && lightbox.items[lightbox.index] && (
         <div className="modal lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
           <button
             className="modal-close"
@@ -2656,24 +2707,42 @@ export default function App() {
           >
             <Icon name="close" />
           </button>
-          <button
-            className="lightbox-nav prev"
-            onClick={() =>
-              setLightbox((lightbox - 1 + filteredGallery.length) % filteredGallery.length)
-            }
-            aria-label="Previous image"
-          >
-            ‹
-          </button>
-          <img src={filteredGallery[lightbox].src} alt={filteredGallery[lightbox].alt} />
-          <button
-            className="lightbox-nav next"
-            onClick={() => setLightbox((lightbox + 1) % filteredGallery.length)}
-            aria-label="Next image"
-          >
-            ›
-          </button>
-          <p>{filteredGallery[lightbox].alt}</p>
+          {lightbox.items.length > 1 && (
+            <button
+              className="lightbox-nav prev"
+              onClick={() =>
+                setLightbox({
+                  ...lightbox,
+                  index: (lightbox.index - 1 + lightbox.items.length) % lightbox.items.length,
+                })
+              }
+              aria-label="Previous image"
+            >
+              ‹
+            </button>
+          )}
+          <img
+            src={lightbox.items[lightbox.index].src}
+            alt={lightbox.items[lightbox.index].alt}
+          />
+          {lightbox.items.length > 1 && (
+            <button
+              className="lightbox-nav next"
+              onClick={() =>
+                setLightbox({
+                  ...lightbox,
+                  index: (lightbox.index + 1) % lightbox.items.length,
+                })
+              }
+              aria-label="Next image"
+            >
+              ›
+            </button>
+          )}
+          <p>
+            {lightbox.items.length > 1 ? `${lightbox.index + 1} / ${lightbox.items.length} · ` : ""}
+            {lightbox.items[lightbox.index].alt}
+          </p>
         </div>
       )}
 
@@ -2918,7 +2987,21 @@ export default function App() {
                 <article className="be-room-card" key={room.id}>
                   {/* Room Overview */}
                   <div className="be-room-main">
-                    <img className="be-room-img" src={room.image} alt={room.name} />
+                    <img
+                      className="be-room-img"
+                      src={room.image}
+                      alt={room.name}
+                      role="button"
+                      tabIndex={0}
+                      title="Click to view room photos"
+                      onClick={() => openRoomLightbox(room.id, room.image, room.name)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          openRoomLightbox(room.id, room.image, room.name);
+                        }
+                      }}
+                    />
                     <div className="be-room-info">
                       <div className="be-room-header">
                         <h2 className="be-room-title">{room.name}</h2>

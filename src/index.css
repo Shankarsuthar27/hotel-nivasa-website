@@ -213,9 +213,9 @@ img {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background:
+  /* background:
     linear-gradient(90deg, rgba(4, 22, 52, 0.78), rgba(7, 33, 84, 0.42), rgba(39, 13, 6, 0.28)),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.42), transparent 52%);
+    linear-gradient(0deg, rgba(0, 0, 0, 0.42), transparent 2%); */
   z-index: 2;
   pointer-events: none;
 }
@@ -871,6 +871,7 @@ h2 {
   height: 340px;
   overflow: hidden;
   position: relative;
+  cursor: pointer;
 }
 .room-image img {
   height: 100%;
@@ -1405,7 +1406,7 @@ footer {
   background: rgba(3, 13, 29, 0.94);
   inset: 0;
   position: fixed;
-  z-index: 100;
+  z-index: 10050;
 }
 .lightbox {
   align-items: center;
@@ -2085,6 +2086,7 @@ footer {
   border-radius: 8px;
   object-fit: cover;
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .be-room-info {
