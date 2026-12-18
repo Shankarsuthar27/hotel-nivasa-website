@@ -37,11 +37,9 @@ import {
 import { HotelRoomBookingCard } from "./components/HotelRoomBookingCard";
 
 const photos = {
-  hero: "https://images.unsplash.com/photo-1694366454450-7979697bab21?auto=format&fit=crop&w=2000&q=88",
-  courtyard:
-    "https://images.unsplash.com/photo-1596901224267-67ca38199090?auto=format&fit=crop&w=1200&q=85",
-  detail:
-    "https://images.unsplash.com/photo-1777707461015-096e3de3604c?auto=format&fit=crop&w=1000&q=85",
+  hero: heroExteriorImg,
+  courtyard: heroLoungeImg,
+  detail: roomTeaServiceImg,
   room1: room1Img,
   room1Alt: room1Img2,
   room1Alt2: room1Img3,
@@ -52,12 +50,10 @@ const photos = {
   rainShower: roomRainShowerImg,
   room2: room2Img,
   room3: room3Img,
-  dining:
-    "https://images.unsplash.com/photo-1744776411221-702f2848b0b2?auto=format&fit=crop&w=1200&q=85",
-  fort: "https://images.unsplash.com/photo-1636788989843-c1815de9c6ef?auto=format&fit=crop&w=1200&q=85",
-  hall: "https://images.unsplash.com/photo-1641803188474-f6e23844b98f?auto=format&fit=crop&w=1200&q=85",
-  architecture:
-    "https://images.unsplash.com/photo-1777707461013-f84a2376498e?auto=format&fit=crop&w=1200&q=85",
+  dining: roomTeaServiceImg,
+  fort: heroReceptionImg,
+  hall: heroReceptionDeskImg,
+  architecture: heroExteriorImg,
 };
 
 const heroSlides = [
@@ -269,11 +265,6 @@ const gallery = [
     category: "architecture",
     alt: "Hotel Nivasa 24-Hour Front Desk & Concierge",
   },
-  {
-    src: photos.hero,
-    category: "architecture",
-    alt: "Hotel Nivasa luxury heritage hotel in Jalore reflected in tranquil courtyard",
-  },
   { src: photos.room1, category: "chambers", alt: "Nivasa Deluxe King Room at Hotel Nivasa Jalore" },
   { src: photos.room1Alt, category: "chambers", alt: "Nivasa Deluxe Room Interior & Seating at Hotel Nivasa Jalore" },
   { src: photos.room1Alt2, category: "chambers", alt: "Nivasa Deluxe Twin & Family Bed Layout at Hotel Nivasa Jalore" },
@@ -284,12 +275,67 @@ const gallery = [
   { src: photos.rainShower, category: "chambers", alt: "Rain Shower & Bath Amenities at Hotel Nivasa Jalore" },
   { src: photos.room2, category: "chambers", alt: "Nivasa Superior Room at Hotel Nivasa Jalore" },
   { src: photos.room3, category: "chambers", alt: "Nivasa Double & Single Bed Family Room at Hotel Nivasa Jalore" },
-  { src: photos.dining, category: "dining", alt: "Royal Marwari Dining at Hotel Nivasa Jalore" },
-  { src: photos.courtyard, category: "courtyards", alt: "Heritage courtyard at Hotel Nivasa on Station Road Jalore" },
+];
+
+const GOOGLE_REVIEWS_URL =
+  "https://www.google.com/travel/search?q=hotel%20nivasa%20jalore&g2lbs=ALtlIY2fl56SRaG4T8QuR4pCYYPEvQckWPi6mGhVpCjaQgVBEXbK49PfeHGhfqWXAl7esjDDJndrkhm8TVaysTR-lDlW-Tj7c78ReK5Q7fxkVk6nT-fjL2DtqFLYdXS6ZV1i7GjfsmFGRDbfxHfeyXNedSPxvhl9KdonfT5IvDZQObelWvVhYwJuzq2JUfciS4C0OPMbNRPn6bHlh33cPvPaGaOYqeEKm2PTjMTqTq0xcytQdhRmn7FskjhGvIXadIHOi7IaKrdV&hl=en-IN&gl=in&cs=1&ssta=1&ts=CAEaKwopEicyJTB4Mzk0MzAxYzU5OGFhNGY5ZDoweGEyNDRhYTM2MWE2ZmNjNmI&qs=CAEyFENnc0k2NWlfMC1IR3FxS2lBUkFCOAI&ap=ugEHcmV2aWV3cw&ictx=111&ved=0CAAQ5JsGahcKEwi41YOyz9yYAxUAAAAAHQAAAAAQBg";
+
+const googleReviews = [
   {
-    src: photos.architecture,
-    category: "architecture",
-    alt: "Ornate Rajasthani sandstone architecture near Suvarnagiri Jalore",
+    author: "Mahesh Kumawat",
+    rating: 5,
+    timeAgo: "Edited a day ago",
+    text: "Done",
+    avatarUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocLphaWAM2Lm8lRRQAxbhkMGwmhcLRqK14V9m8EyaTqtDpD0x1Q=s80-rp-mo-br100",
+  },
+  {
+    author: "Dhanaram Jangid",
+    rating: 5,
+    timeAgo: "a day ago",
+    text: "",
+    avatarUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocLZk0vtek5a9wkA585PPC3BhdpDObVeWZAjTFzpsk68LCaNqw=s80-rp-mo-br100",
+  },
+  {
+    author: "Rajendra Kumar Joshi",
+    rating: 5,
+    timeAgo: "a day ago",
+    text: "",
+    avatarUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjU4nX3DCaaC-Hiz7Njod8ENDPuQitEj3c2C2NuiOWj5RBHF1MFAkQ=s80-rp-mo-br100",
+  },
+  {
+    author: "Jeetu Prajapat",
+    rating: 5,
+    timeAgo: "4 days ago",
+    text: "",
+    avatarUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocIO259_N1Th5XgFhzBt7K4zgOl9h9pjTrZfGZNyjIx5m237ZA=s80-rp-mo-br100",
+  },
+  {
+    author: "Hitesh Kumar",
+    rating: 5,
+    timeAgo: "a week ago",
+    text: "",
+    avatarUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjWqnFF_Lqvk0GJexg9hZxrWl1oetk0v1OvznGsKUfaxlI5Vplc=s80-rp-mo-br100",
+  },
+  {
+    author: "shankar suthar 27",
+    rating: 5,
+    timeAgo: "2 weeks ago",
+    text: "",
+    avatarUrl:
+      "https://lh3.googleusercontent.com/a-/ALV-UjWJOLhOn_X9nAVUEKOn4KVDmbqiCTZWTAypeW1Wdy__dV1THUc=s80-rp-mo-br100",
+  },
+  {
+    author: "Asthasoft Technologies Pvt. Ltd.",
+    rating: 5,
+    timeAgo: "a month ago",
+    text: "",
+    avatarUrl:
+      "https://lh3.googleusercontent.com/a/ACg8ocLXhwIBV9Fz9nDOHclALrfcDonbMWP0dwIqP4MFEYGMt8Lmxq47Tw=s80-rp-mo-br100",
   },
 ];
 
@@ -477,6 +523,7 @@ export default function App() {
     return "/";
   });
   const [currentHeroSlide, setCurrentHeroSlide] = useState(0);
+  const [reviewSlideIndex, setReviewSlideIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -2069,7 +2116,7 @@ export default function App() {
           </div>
           <div className="footer-bottom">
             <span>© 2026 Hotel Nivasa. All rights reserved.</span>
-            <span>Photography via Unsplash</span>
+            <span>Hotel Nivasa, Jalore</span>
           </div>
         </footer>
       </main>
@@ -2683,6 +2730,175 @@ export default function App() {
         </div>
       </section>
 
+      <section id="reviews" className="section bg-white border-y border-gray-100">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          {/* Header Row: Google Reviews Title + Rating Summary + Prev/Next Arrows */}
+          <div className="flex items-center justify-between gap-4 mb-7">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                  />
+                </svg>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 m-0 font-sans tracking-tight">
+                  Google reviews
+                </h2>
+              </div>
+              <div className="flex items-center gap-2 mt-1.5">
+                <span className="text-base font-bold text-gray-900">5.0</span>
+                <span className="text-[#fbbc04] text-base tracking-wide leading-none" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </span>
+                <span className="text-sm text-gray-500">{googleReviews.length} reviews</span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous reviews"
+                onClick={() =>
+                  setReviewSlideIndex((prev) => (prev - 1 + googleReviews.length) % googleReviews.length)
+                }
+                className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                aria-label="Next reviews"
+                onClick={() => setReviewSlideIndex((prev) => (prev + 1) % googleReviews.length)}
+                className="w-10 h-10 rounded-full border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 hover:text-gray-900 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* 3-Card Carousel Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[0, 1, 2].map((offset) => {
+              const review = googleReviews[(reviewSlideIndex + offset) % googleReviews.length];
+              const avatarColors = [
+                "bg-[#5b8c3e] text-white",
+                "bg-[#072154] text-[#f2ca76]",
+                "bg-[#8c5a32] text-white",
+              ];
+              return (
+                <article
+                  key={`${review.author}-${offset}`}
+                  className={`bg-white border border-gray-200/90 rounded-xl p-6 min-h-[168px] flex flex-col justify-start shadow-[0_1px_3px_rgba(0,0,0,0.03)] ${
+                    offset > 0 ? "hidden md:flex" : "flex"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {review.avatarUrl ? (
+                        <img
+                          src={review.avatarUrl}
+                          alt={review.author}
+                          referrerPolicy="no-referrer"
+                          className="w-10 h-10 rounded-full object-cover shrink-0 border border-gray-100"
+                        />
+                      ) : (
+                        <span
+                          className={`w-10 h-10 rounded-full font-semibold text-base flex items-center justify-center shrink-0 ${
+                            avatarColors[offset % avatarColors.length]
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {review.author.charAt(0).toUpperCase()}
+                        </span>
+                      )}
+                      <h3 className="text-sm font-bold text-gray-900 truncate m-0">
+                        {review.author}
+                      </h3>
+                    </div>
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+                      <path
+                        fill="#4285F4"
+                        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                      />
+                    </svg>
+                  </div>
+
+                  <div className="flex items-center gap-2.5 mt-3.5">
+                    <span className="text-[#fbbc04] text-sm tracking-wide leading-none" aria-label={`${review.rating} out of 5 stars`}>
+                      {"★".repeat(review.rating)}
+                    </span>
+                    <span className="text-xs text-gray-500">{review.timeAgo}</span>
+                  </div>
+
+                  <p className="text-sm text-gray-700 leading-relaxed mt-3 mb-0">
+                    {review.text || "Rated 5.0 out of 5 stars"}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Bottom Centered CTA Button */}
+          <div className="flex justify-center mt-8">
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2.5 bg-white border border-gray-200 hover:border-gray-300 hover:bg-gray-50 rounded-lg px-5 py-2.5 text-sm font-semibold text-[#1a73e8] shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors no-underline"
+            >
+              <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                />
+              </svg>
+              <span>Read all reviews on Google</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="location section">
         <div className="map-panel reveal">
           <iframe
@@ -2826,7 +3042,7 @@ export default function App() {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Hotel Nivasa. All rights reserved.</span>
-          <span>Photography via Unsplash</span>
+          <span>Hotel Nivasa, Jalore</span>
         </div>
       </footer>
 
