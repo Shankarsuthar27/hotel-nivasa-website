@@ -1083,7 +1083,6 @@ export default function App() {
     taxSettings.priceInclusion
   );
   const checkoutTaxSplits = splitTaxAmount(checkoutTaxes, taxSettings.splits);
-  const checkoutEmi = Math.round(checkoutTotal / 12);
 
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1654,28 +1653,6 @@ export default function App() {
               <div className="co-price-split-row">
                 <span>Balance payable at hotel</span>
                 <strong>₹0.00</strong>
-              </div>
-
-              {/* EMI Banner matching screenshot */}
-              <div className="co-emi-card">
-                <div className="co-emi-header">
-                  EMI from ₹{checkoutEmi.toLocaleString("en-IN")}/month
-                </div>
-                <div className="co-emi-strip">
-                  <div className="co-emi-banks">
-                    <span>💳 HDFC · ICICI · SBI & more</span>
-                  </div>
-                  <a
-                    href="#emi-plans"
-                    className="co-emi-view-link"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(`Hotel Nivasa No-Cost & Low-Cost EMI Plans:\n• 3 Months: ₹${Math.round(checkoutTotal / 3).toLocaleString("en-IN")}/mo\n• 6 Months: ₹${Math.round(checkoutTotal / 6).toLocaleString("en-IN")}/mo\n• 12 Months: ₹${checkoutEmi.toLocaleString("en-IN")}/mo\nAvailable on all major credit cards and debit card EMI at payment step.`);
-                    }}
-                  >
-                    View Plans
-                  </a>
-                </div>
               </div>
 
               {/* Security Seal */}

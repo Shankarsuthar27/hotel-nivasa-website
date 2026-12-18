@@ -163,8 +163,8 @@ export const HotelRoomBookingCard: React.FC<HotelRoomBookingCardProps> = ({
                 <div className="text-base font-bold text-gray-900">{deal.title}</div>
 
                 {/* Right Side: Pricing Block + Action Button */}
-                <div className="flex items-center justify-between sm:justify-end gap-5">
-                  <div className="text-right">
+                <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-5">
+                  <div className="text-left sm:text-right min-w-0 flex-1 sm:flex-initial">
                     <div>
                       {deal.originalPrice > deal.discountedPrice && (
                         <span className="text-sm text-gray-400 line-through mr-2">
@@ -175,16 +175,16 @@ export const HotelRoomBookingCard: React.FC<HotelRoomBookingCardProps> = ({
                         ₹{deal.discountedPrice.toLocaleString("en-IN")}
                       </span>
                     </div>
-                    <div className="text-xs text-gray-500 mt-0.5">{deal.priceNote}</div>
+                    <div className="text-xs text-gray-500 mt-0.5 leading-snug">{deal.priceNote}</div>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => onSelectDeal(deal)}
-                    className={`font-semibold text-sm px-7 py-2.5 rounded-md transition-colors cursor-pointer ${
+                    className={`w-[122px] h-[42px] px-4 rounded-lg text-[13px] tracking-[0.04em] whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#072154]/30 ${
                       isSelected
-                        ? "bg-[#072154] text-[#e5a93b]"
-                        : "bg-[#cbb89d] hover:bg-[#bfa888] text-gray-900"
+                        ? "bg-[#f2ca76] hover:bg-[#eab958] text-[#072154] border border-[#d6a94e] font-bold shadow-sm"
+                        : "bg-[#072154] hover:bg-[#0d2f6e] text-white border border-[#072154] font-semibold shadow-sm hover:shadow"
                     }`}
                   >
                     {isSelected ? "Selected ✓" : "Select"}
