@@ -36,7 +36,8 @@ import {
 import { HotelRoomBookingCard } from "./components/HotelRoomBookingCard";
 
 const HOTEL_ADDRESS = "12, Near High School, Station Road, Shivaji Nagar, Jalore (Raj.) 343001";
-const room2Img = `${import.meta.env.BASE_URL}supirior/DSC09608.jpg`;
+const superiorPath = `${import.meta.env.BASE_URL}supirior/`;
+const room2Img = `${superiorPath}DSC09608.jpg`;
 const semiDeluxePath = `${import.meta.env.BASE_URL}semi%20deluxe/`;
 const room3Img = `${semiDeluxePath}DSC09523.JPG`;
 
@@ -470,7 +471,13 @@ export default function App() {
       return;
     }
     const roomPhotos = [{ src: primaryImage, alt: `${roomName} at Hotel Nivasa Jalore` }];
-    if (roomId === "family") {
+    if (roomId === "superior") {
+      roomPhotos.push(
+        { src: `${superiorPath}DSC09600.jpg`, alt: `${roomName} with a writing desk and a TV facing the bed` },
+        { src: `${superiorPath}DSC09603.jpg`, alt: `${roomName} with a king bed and full-length mirror` },
+        { src: `${superiorPath}DSC09613.jpg`, alt: `${roomName} with folded towels on the bed and the bathroom doorway in view` },
+      );
+    } else if (roomId === "family") {
       roomPhotos.push(
         { src: `${semiDeluxePath}DSC09524.JPG`, alt: `${roomName} with two beds beside the wardrobe` },
         { src: `${semiDeluxePath}DSC09525.JPG`, alt: `${roomName} with a bedside table and mirror between the beds` },
