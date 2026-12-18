@@ -24,7 +24,7 @@ export interface HotelRoomBookingCardProps {
   room: HotelRoomBookingData;
   onSelectDeal: (deal: HotelRoomDeal) => void;
   selectedDealId?: string | null;
-  onImageClick?: () => void;
+  onViewDetails: () => void;
   dealSectionTitle?: string;
 }
 
@@ -32,84 +32,49 @@ export const HotelRoomBookingCard: React.FC<HotelRoomBookingCardProps> = ({
   room,
   onSelectDeal,
   selectedDealId,
-  onImageClick,
+  onViewDetails,
   dealSectionTitle = "Basic Deal",
 }) => {
+  const visibleAmenities = room.amenities.slice(0, 5);
+  const moreCount = room.amenities.length - visibleAmenities.length;
   return (
     <article className="bg-white border border-gray-200 rounded-xl overflow-hidden">
       {/* Top Section: Room Overview (2-Column Flex) */}
       <div className="flex flex-col md:flex-row">
         {/* Left Column: Full-bleed Room Image (~35% width on desktop) */}
-        <div
+        <button
+          type="button"
           className="relative group md:w-[35%] shrink-0 overflow-hidden cursor-pointer h-56 md:h-[205px]"
-          role={onImageClick ? "button" : undefined}
-          tabIndex={onImageClick ? 0 : undefined}
-          aria-label={onImageClick ? `View ${room.name} photos in full screen` : undefined}
-          onClick={onImageClick}
-          onKeyDown={(e) => {
-            if (onImageClick && (e.key === "Enter" || e.key === " ")) {
-              e.preventDefault();
-              onImageClick();
-            }
-          }}
+          aria-haspopup="dialog"
+          aria-label={`View ${room.name} photos and details`}
+          onClick={onViewDetails}
         >
-          <img
-            src={room.image}
-            alt={room.name}
-            className="object-cover w-full h-full"
-          />
-          {onImageClick && (
-            <>
-              {/* Desktop: centered hover overlay + expand button */}
-              <div className="room-hover-overlay hidden md:flex" aria-hidden="true">
-                <button type="button" className="expand-icon-btn" tabIndex={-1}>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth={2}
-                    stroke="currentColor"
-                    className="w-5 h-5"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m4.5 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
-                    />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Mobile: always-visible top-right circular expand button */}
-              <button
-                type="button"
-                aria-hidden="true"
-                tabIndex={-1}
-                className="md:hidden absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-800 shadow-sm flex items-center justify-center z-10 pointer-events-none"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                  className="w-4 h-4"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m4.5 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
-                  />
-                </svg>
-              </button>
-            </>
-          )}
+          <img src={room.image} alt={room.name} className="object-cover w-full h-full" />
+          <span
+            aria-hidden="true"
+            className="absolute top-3 right-3 p-2 bg-white/90 rounded-full text-gray-800 shadow-sm flex items-center justify-center md:top-1/2 md:right-1/2 md:translate-x-1/2 md:-translate-y-1/2 md:opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              className="w-4 h-4"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m4.5 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
+              />
+            </svg>
+          </span>
 
           {/* Mobile: bottom-left green availability pill on image */}
           <span className="md:hidden absolute bottom-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm z-10">
             {room.availabilityText}
           </span>
-        </div>
+        </button>
 
         {/* Right Column: Room Details (~65% width) */}
         <div className="md:w-[65%] p-5">
@@ -132,8 +97,8 @@ export const HotelRoomBookingCard: React.FC<HotelRoomBookingCardProps> = ({
           </p>
 
           {/* Amenities Row */}
-          <div className="flex flex-wrap gap-2 mt-4">
-            {room.amenities.map((amenity) => (
+          <div className="flex flex-wrap gap-2 mt-4 text-xs font-medium">
+            {visibleAmenities.map((amenity) => (
               <span
                 key={amenity}
                 className="bg-slate-100 text-slate-600 text-xs font-medium px-2.5 py-1 rounded-md"
@@ -141,6 +106,16 @@ export const HotelRoomBookingCard: React.FC<HotelRoomBookingCardProps> = ({
                 {amenity}
               </span>
             ))}
+            {moreCount > 0 && (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={onViewDetails}
+                className="cursor-pointer rounded-md bg-slate-100 px-2.5 py-1 text-[#072154] hover:bg-slate-200 hover:underline"
+              >
+                +{moreCount} more<span className="sr-only"> amenities for {room.name}</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -175,7 +150,9 @@ export const HotelRoomBookingCard: React.FC<HotelRoomBookingCardProps> = ({
                         ₹{deal.discountedPrice.toLocaleString("en-IN")}
                       </span>
                     </div>
-                    <div className="text-xs text-gray-500 mt-0.5 leading-snug">{deal.priceNote}</div>
+                    <div className="text-xs text-gray-500 mt-0.5 leading-snug">
+                      {deal.priceNote}
+                    </div>
                   </div>
 
                   <button

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { categories, gallery } from "./gallery";
 import logoImg from "./assets/hotel_nivasa_logo_transparent.png";
 import room1Img from "./assets/nivasa-deluxe.jpg";
@@ -34,6 +34,16 @@ import {
   verifyRazorpayPayment,
 } from "./services/razorpayService";
 import { HotelRoomBookingCard } from "./components/HotelRoomBookingCard";
+import { RoomDetails, getRoomAmenities } from "./components/RoomDetails";
+import { RoomGuestPicker } from "./components/RoomGuestPicker";
+import {
+  defaultRoomGuests,
+  guestDescription,
+  guestTotals,
+  readGuestParams,
+  writeGuestParams,
+  type RoomGuests,
+} from "./roomGuests";
 
 const HOTEL_ADDRESS = "12, Near High School, Station Road, Shivaji Nagar, Jalore (Raj.) 343001";
 const superiorPath = `${import.meta.env.BASE_URL}supirior/`;
@@ -432,34 +442,44 @@ export default function App() {
   const [beGuestOpen, setBeGuestOpen] = useState(false);
   const [bookingSummaryOpen, setBookingSummaryOpen] = useState(false);
   const [checkoutSummaryOpen, setCheckoutSummaryOpen] = useState(false);
-  const [guests, setGuests] = useState({ adults: 2, children: 0, rooms: 1 });
+  const [roomGuests, setRoomGuests] = useState([defaultRoomGuests]);
+  const guests = guestTotals(roomGuests);
   const [roomFilter, setRoomFilter] = useState("all");
   const [galleryFilter, setGalleryFilter] = useState("all");
   const [lightbox, setLightbox] = useState<{
     items: { src: string; alt: string }[];
     index: number;
+    room?: RoomCatalogItem;
   } | null>(null);
 
   const viewerRef = useRef<HTMLDialogElement>(null);
   const viewerOpen = lightbox !== null;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!viewerOpen) return;
     const dialog = viewerRef.current;
     dialog?.showModal();
     return () => dialog?.close();
   }, [viewerOpen]);
 
-  const openRoomLightbox = (roomId: string, primaryImage: string, roomName: string) => {
+  const closeViewer = () => {
+    // Close before unmounting so the browser can restore focus to the trigger.
+    viewerRef.current?.close();
+    setLightbox(null);
+  };
+
+  const openRoomLightbox = (room: RoomCatalogItem) => {
+    const { id: roomId, image: primaryImage, name: roomName } = room;
     const sharedAmenityPhotos = [
       { src: photos.amenitiesTray, alt: `${roomName} — Complimentary Tea Tray & Hotel Nivasa Toiletries` },
       { src: photos.teaService, alt: `${roomName} — In-Room Tea & Glass Carafe Service` },
-      { src: photos.bathSuite, alt: `${roomName} — Modern Marble En-Suite Bathroom` },
+      { src: photos.bathSuite, alt: `${roomName} — Bathroom at Hotel Nivasa` },
       { src: photos.bathMirror, alt: `${roomName} — Illuminated LED Vanity Mirror` },
       { src: photos.rainShower, alt: `${roomName} — Rain Shower & Bath Dispensers` },
     ];
     if (roomId === "deluxe") {
       setLightbox({
+        room,
         items: [
           { src: primaryImage, alt: `${roomName} — King Bed & Wardrobe at Hotel Nivasa Jalore` },
           { src: photos.room1Alt, alt: `${roomName} — Full Room View & Lounge Chair at Hotel Nivasa Jalore` },
@@ -484,6 +504,7 @@ export default function App() {
       );
     }
     setLightbox({
+      room,
       items: [...roomPhotos, ...sharedAmenityPhotos],
       index: 0,
     });
@@ -636,15 +657,11 @@ export default function App() {
       const qOut = params.get("checkOut");
       const qRoom = params.get("room");
       const qPlan = params.get("plan");
-      const qAdults = params.get("adults");
-      const qRooms = params.get("rooms");
-      const qChildren = params.get("children");
-
       if (qIn) setCheckIn(qIn);
       if (qOut) setCheckOut(qOut);
-      if (qAdults) setGuests((g) => ({ ...g, adults: Math.max(1, parseInt(qAdults) || 1) }));
-      if (qRooms) setGuests((g) => ({ ...g, rooms: Math.max(1, parseInt(qRooms) || 1) }));
-      if (qChildren) setGuests((g) => ({ ...g, children: Math.max(0, parseInt(qChildren) || 0) }));
+      setGuestOpen(false);
+      setBeGuestOpen(false);
+      setRoomGuests(readGuestParams(params));
 
       let matched: {
         roomId: string;
@@ -736,7 +753,13 @@ export default function App() {
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (lightbox !== null) {
-          setLightbox(null);
+          event.preventDefault();
+          closeViewer();
+          return;
+        }
+        if (guestOpen || beGuestOpen) {
+          setGuestOpen(false);
+          setBeGuestOpen(false);
           return;
         }
         if (currentRoute === "/checkout") {
@@ -758,7 +781,7 @@ export default function App() {
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [lightbox, bookingOpen, currentRoute]);
+  }, [lightbox, bookingOpen, currentRoute, guestOpen, beGuestOpen]);
 
   // Scroll reveal IntersectionObserver to trigger luxurious entrance animations
   useEffect(() => {
@@ -778,6 +801,13 @@ export default function App() {
     return () => observer.disconnect();
   }, [currentRoute, roomFilter, galleryFilter]);
 
+  const updateAvailabilityGuests = (rooms: RoomGuests[]) => {
+    setRoomGuests(rooms);
+    const url = new URL(window.location.href);
+    writeGuestParams(url.searchParams, rooms);
+    window.history.replaceState(window.history.state, "", url);
+  };
+
   const navigateToAvailability = (roomName?: string) => {
     setBookingError("");
     setMenuOpen(false);
@@ -796,9 +826,7 @@ export default function App() {
     const params = new URLSearchParams();
     if (checkIn) params.set("checkIn", checkIn);
     if (checkOut) params.set("checkOut", checkOut);
-    if (guests.adults !== 2) params.set("adults", String(guests.adults));
-    if (guests.rooms !== 1) params.set("rooms", String(guests.rooms));
-    if (guests.children > 0) params.set("children", String(guests.children));
+    writeGuestParams(params, roomGuests);
     if (chosenRoom) {
       params.set("room", chosenRoom.roomId);
       params.set("plan", chosenRoom.planId);
@@ -830,9 +858,7 @@ export default function App() {
     const params = new URLSearchParams();
     if (checkIn) params.set("checkIn", checkIn);
     if (checkOut) params.set("checkOut", checkOut);
-    if (guests.adults !== 2) params.set("adults", String(guests.adults));
-    if (guests.rooms !== 1) params.set("rooms", String(guests.rooms));
-    if (guests.children > 0) params.set("children", String(guests.children));
+    writeGuestParams(params, roomGuests);
     if (plan) {
       params.set("room", plan.roomId);
       params.set("plan", plan.planId);
@@ -953,11 +979,6 @@ export default function App() {
     navigateToAvailability();
   };
 
-  const adjustGuest = (key: keyof typeof guests, delta: number) => {
-    const minimum = key === "children" ? 0 : 1;
-    setGuests((current) => ({ ...current, [key]: Math.max(minimum, current[key] + delta) }));
-  };
-
   useEffect(() => {
     if (bookingOpen) {
       document.body.style.overflow = "hidden";
@@ -973,6 +994,45 @@ export default function App() {
   const checkOutDate = new Date(`${checkOut}T00:00:00`);
   const rawDiff = Math.round((checkOutDate.getTime() - checkInDate.getTime()) / (1000 * 60 * 60 * 24));
   const nights = Number.isNaN(rawDiff) || rawDiff < 1 ? 1 : rawDiff;
+  const arrival = formatBEDate(checkIn).full;
+  const departure = formatBEDate(checkOut).full;
+  const stayDates = (
+    <div
+      className="stay-dates mb-3 flex cursor-crosshair items-start justify-between text-text-primary"
+      role="group"
+      aria-label={`Check-in${arrival}From 02:00 PMCheck-out${departure}By 11:00 AM`}
+    >
+      <div>
+        <p className="text-[10px] leading-[15px] font-bold tracking-tight text-text-secondary uppercase">Check-in</p>
+        <p className="text-sm leading-5 font-bold">{arrival}</p>
+        <p className="text-[11px] leading-[16.5px] font-medium text-text-secondary">From 02:00 PM</p>
+      </div>
+      <div className="mx-4 h-10 self-center border-l border-gray-200" aria-hidden="true" />
+      <div className="text-right">
+        <p className="text-[10px] leading-[15px] font-bold tracking-tight text-text-secondary uppercase">Check-out</p>
+        <p className="text-sm leading-5 font-bold">{departure}</p>
+        <p className="text-[11px] leading-[16.5px] font-medium text-text-secondary">By 11:00 AM</p>
+      </div>
+    </div>
+  );
+  const nightLabel = `${nights} Night${nights === 1 ? "" : "s"}`;
+  const roomLabel = `${guests.rooms} Room(s)`;
+  const guestLabel = `${guests.adults + guests.children} Guest(s)`;
+  const guestSelection = `${guests.rooms} ${guests.rooms === 1 ? "Room" : "Rooms"}, ${guestDescription(guests)}`;
+  const staySummary = (
+    <div
+      className="stay-summary flex justify-between rounded-lg border-[0.8px] border-solid border-[#f3f4f6] p-2.5 cursor-crosshair"
+      role="group"
+      aria-label={`●${nightLabel}${roomLabel}${guestLabel}`}
+    >
+      <div className="flex items-center gap-1">
+        <span className="text-[var(--navy)]">●</span>
+        <span>{nightLabel}</span>
+      </div>
+      <span>{roomLabel}</span>
+      <span>{guestLabel}</span>
+    </div>
+  );
 
   const tariff = selectedPlan ? selectedPlan.price * nights * guests.rooms : 0;
   const discount = promoApplied ? Math.round(tariff * 0.1) : 0;
@@ -1599,26 +1659,9 @@ export default function App() {
                 🏨 Hotel Nivasa, Jalore
               </div>
 
-              {/* Check-In / Nights / Check-Out grid */}
-              <div className="co-stay-dates-grid">
-                <div className="co-stay-date-col">
-                  <small>CHECK-IN</small>
-                  <strong>{formatBEDate(checkIn).short}</strong>
-                  <span>From 02:00 PM</span>
-                </div>
-
-                <div className="co-stay-meta-pill">
-                  • {nights} Night{nights > 1 ? "s" : ""}<br />
-                  {guests.rooms} Room(s)<br />
-                  {guests.adults + guests.children} Guest(s)
-                </div>
-
-                <div className="co-stay-date-col" style={{ textAlign: "right" }}>
-                  <small>CHECK-OUT</small>
-                  <strong>{formatBEDate(checkOut).short}</strong>
-                  <span>By 11:00 AM</span>
-                </div>
-              </div>
+              {/* Stay dates and occupancy */}
+              {stayDates}
+              {staySummary}
 
               <div className="co-divider" />
 
@@ -1626,7 +1669,7 @@ export default function App() {
               <div className="co-sec-label">SELECTED ROOMS</div>
               <div className="co-selected-room-line">
                 <div>
-                  <b>1 x {activePlan.roomName}</b>
+                  <b>{guests.rooms} x {activePlan.roomName}</b>
                   <small>{guests.adults} Adult(s){guests.children ? `, ${guests.children} Child(ren)` : ""}</small>
                 </div>
                 <div className="co-selected-room-price">
@@ -1674,13 +1717,6 @@ export default function App() {
                   <span>₹{checkoutTaxes.toLocaleString("en-IN")}</span>
                 </div>
               )}
-              {taxSettings.hotelGstin && (
-                <div className="co-price-row">
-                  <span>Hotel GSTIN</span>
-                  <span>{taxSettings.hotelGstin}</span>
-                </div>
-              )}
-
               <div className="co-price-row total">
                 <span>Total Payable</span>
                 <span>₹{checkoutTotal.toLocaleString("en-IN")}</span>
@@ -1952,11 +1988,29 @@ export default function App() {
     </footer>
   );
 
-  const imageViewer = lightbox !== null && lightbox.items[lightbox.index] && (
+  const imageViewer = lightbox?.room ? (
+    <dialog
+      ref={viewerRef}
+      className="room-dialog"
+      aria-labelledby="room-details-title"
+      onCancel={closeViewer}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) closeViewer();
+      }}
+    >
+      <RoomDetails
+        room={lightbox.room}
+        photos={lightbox.items}
+        index={lightbox.index}
+        onChange={(index) => setLightbox({ ...lightbox, index })}
+        onClose={closeViewer}
+      />
+    </dialog>
+  ) : lightbox !== null && lightbox.items[lightbox.index] && (
     <dialog ref={viewerRef} className="modal lightbox" aria-label="Image viewer">
       <button
         className="modal-close"
-        onClick={() => setLightbox(null)}
+        onClick={closeViewer}
         aria-label="Close image"
       >
         <Icon name="close" />
@@ -2408,83 +2462,12 @@ export default function App() {
               <Icon name="chevron" size={17} />
             </button>
             {guestOpen && (
-              <div className="guest-popover">
-                <div className="be-popover-title">Room {guests.rooms}</div>
-                <div className="be-counter-row">
-                  <div className="be-counter-label">
-                    <span>Adults</span>
-                    <small>(12+ yrs)</small>
-                  </div>
-                  <div className="be-stepper">
-                    <button
-                      type="button"
-                      onClick={() => adjustGuest("adults", -1)}
-                      aria-label="Decrease adults"
-                    >
-                      −
-                    </button>
-                    <b>{guests.adults}</b>
-                    <button
-                      type="button"
-                      onClick={() => adjustGuest("adults", 1)}
-                      aria-label="Increase adults"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div className="be-counter-row">
-                  <div className="be-counter-label">
-                    <span>Children</span>
-                    <small>(0-11 yrs)</small>
-                  </div>
-                  <div className="be-stepper">
-                    <button
-                      type="button"
-                      onClick={() => adjustGuest("children", -1)}
-                      aria-label="Decrease children"
-                    >
-                      −
-                    </button>
-                    <b>{guests.children}</b>
-                    <button
-                      type="button"
-                      onClick={() => adjustGuest("children", 1)}
-                      aria-label="Increase children"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "10px" }}>
-                  <button
-                    type="button"
-                    className="be-add-room-btn"
-                    onClick={() => adjustGuest("rooms", 1)}
-                  >
-                    + Add Room
-                  </button>
-                  {guests.rooms > 1 && (
-                    <button
-                      type="button"
-                      style={{ background: "none", border: "none", color: "#e11d48", fontSize: "12px", cursor: "pointer" }}
-                      onClick={() => adjustGuest("rooms", -1)}
-                    >
-                      Remove Room
-                    </button>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  className="be-apply-btn"
-                  onClick={() => setGuestOpen(false)}
-                >
-                  Apply
-                </button>
-              </div>
+              <RoomGuestPicker
+                className="guest-popover"
+                rooms={roomGuests}
+                onChange={setRoomGuests}
+                onClose={() => setGuestOpen(false)}
+              />
             )}
           </div>
           <a
@@ -2630,31 +2613,25 @@ export default function App() {
             .filter((room) => roomFilter === "all" || room.category === roomFilter)
             .map((room, index) => (
               <article className={`room-card reveal delay-${(index % 3) + 1}`} key={room.name}>
-                <div
-                  className="room-image"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`View ${room.name} photos in full screen`}
-                  onClick={() => openRoomLightbox(room.id, room.image, room.name)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openRoomLightbox(room.id, room.image, room.name);
-                    }
-                  }}
+                <button
+                  type="button"
+                  className="room-image block w-full"
+                  aria-haspopup="dialog"
+                  aria-label={`View ${room.name} photos and details`}
+                  onClick={() => openRoomLightbox(room)}
                 >
                   <img
                     src={room.image}
                     alt={`${room.name} (${room.bed}) at Hotel Nivasa Jalore`}
                     loading="lazy"
                   />
-                  <div className="room-hover-overlay" aria-hidden="true">
-                    <button type="button" className="expand-icon-btn" tabIndex={-1}>
+                  <span className="room-hover-overlay" aria-hidden="true">
+                    <span className="expand-icon-btn">
                       <Icon name="expand" size={20} />
-                    </button>
-                  </div>
-                  <span>From {room.price} / night</span>
-                </div>
+                    </span>
+                  </span>
+                  <span className="room-price">From {room.price} / night</span>
+                </button>
                 <div className="room-content">
                   <p className="room-kicker">{room.kicker}</p>
                   <h3>{room.name}</h3>
@@ -3130,10 +3107,13 @@ export default function App() {
               </div>
             </label>
 
-            {/* Rooms & Guests Picker matching Image 2 */}
-            <div className="be-bar-item be-guests-item">
+            {/* Rooms & Guests */}
+            <div className="relative col-span-full min-w-0 basis-[clamp(18rem,25%,24rem)]">
               <button
-                className="be-guests-trigger"
+                id="guests-button"
+                type="button"
+                className="flex h-12 w-full cursor-pointer items-center justify-between rounded-xl px-4 text-left text-text-primary"
+                aria-label={`Rooms & Guests${guestSelection}`}
                 onClick={() => {
                   checkInDateInputRef.current?.blur();
                   checkOutDateInputRef.current?.blur();
@@ -3142,85 +3122,47 @@ export default function App() {
                 }}
                 aria-expanded={beGuestOpen}
               >
-                <Icon name="users" size={18} />
-                <div>
-                  <span className="be-bar-label">Rooms & Guests</span>
-                  <span className="be-bar-val">
-                    {guests.rooms} Room, {guests.adults} Adults, {guests.children} Children
-                  </span>
+                <div className="flex items-center gap-3 overflow-hidden">
+                  <svg
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-[#9ca3af]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="1.5"
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                    />
+                  </svg>
+                  <div className="flex min-w-0 flex-col font-bold leading-tight">
+                    <span className="text-[10px] tracking-widest text-[#9ca3af] uppercase">
+                      Rooms &amp; Guests
+                    </span>
+                    <span className="truncate text-[14px] text-[#111827]">{guestSelection}</span>
+                  </div>
                 </div>
-                <Icon name="chevron" size={14} />
+                <svg
+                  aria-hidden="true"
+                  className={`size-4 shrink-0 text-[#9ca3af] transition-transform duration-200 ${beGuestOpen ? "rotate-180" : ""}`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
+                </svg>
               </button>
 
               {/* Dropdown Popover matching Image 2 */}
               {beGuestOpen && (
-                <div className="be-guest-popover">
-                  <div className="be-popover-title">Room {guests.rooms}</div>
-                  <div className="be-counter-row">
-                    <div className="be-counter-label">
-                      <span>Adults</span>
-                      <small>(12+ yrs)</small>
-                    </div>
-                    <div className="be-stepper">
-                      <button
-                        onClick={() => adjustGuest("adults", -1)}
-                        aria-label="Decrease adults"
-                      >
-                        −
-                      </button>
-                      <b>{guests.adults}</b>
-                      <button
-                        onClick={() => adjustGuest("adults", 1)}
-                        aria-label="Increase adults"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="be-counter-row">
-                    <div className="be-counter-label">
-                      <span>Children</span>
-                      <small>(0-11 yrs)</small>
-                    </div>
-                    <div className="be-stepper">
-                      <button
-                        onClick={() => adjustGuest("children", -1)}
-                        aria-label="Decrease children"
-                      >
-                        −
-                      </button>
-                      <b>{guests.children}</b>
-                      <button
-                        onClick={() => adjustGuest("children", 1)}
-                        aria-label="Increase children"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "10px" }}>
-                    <button
-                      className="be-add-room-btn"
-                      onClick={() => adjustGuest("rooms", 1)}
-                    >
-                      + Add Room
-                    </button>
-                    {guests.rooms > 1 && (
-                      <button
-                        style={{ background: "none", border: "none", color: "#e11d48", fontSize: "12px", cursor: "pointer" }}
-                        onClick={() => adjustGuest("rooms", -1)}
-                      >
-                        Remove Room
-                      </button>
-                    )}
-                  </div>
-
-                  <button className="be-apply-btn" onClick={() => setBeGuestOpen(false)}>
-                    Apply
-                  </button>
-                </div>
+                <RoomGuestPicker
+                  className="be-guest-popover"
+                  rooms={roomGuests}
+                  onChange={updateAvailabilityGuests}
+                  onClose={() => setBeGuestOpen(false)}
+                />
               )}
             </div>
 
@@ -3293,7 +3235,7 @@ export default function App() {
                     maxGuests: room.guests,
                     view: room.view,
                     description: room.description,
-                    amenities: room.amenities,
+                    amenities: getRoomAmenities(room),
                     deals: room.plans.map((plan) => ({
                       id: plan.id,
                       title: plan.name,
@@ -3308,7 +3250,7 @@ export default function App() {
                   }}
                   dealSectionTitle="Inaugural Offer"
                   selectedDealId={selectedPlan?.planId}
-                  onImageClick={() => openRoomLightbox(room.id, room.image, room.name)}
+                  onViewDetails={() => openRoomLightbox(room)}
                   onSelectDeal={(deal) => {
                     const matchedPlan = room.plans.find((p) => p.id === deal.id);
                     if (matchedPlan) {
@@ -3349,30 +3291,12 @@ export default function App() {
               </div>
               <div className="be-sidebar-title">STAY DETAILS</div>
 
-              {/* Check-In / Nights / Check-Out */}
-              <div className="be-stay-row">
-                <div className="be-date-col">
-                  <small>CHECK-IN</small>
-                  <strong>{formatBEDate(checkIn).short}</strong>
-                  <span>{formatBEDate(checkIn).weekday} · 02:00 PM</span>
-                </div>
-
-                <div className="be-nights-badge">
-                  {nights} Night{nights > 1 ? "s" : ""}
-                </div>
-
-                <div className="be-date-col" style={{ textAlign: "right" }}>
-                  <small>CHECK-OUT</small>
-                  <strong>{formatBEDate(checkOut).short}</strong>
-                  <span>{formatBEDate(checkOut).weekday} · 11:00 AM</span>
-                </div>
-              </div>
+              {/* Stay dates and occupancy */}
+              {stayDates}
 
               {/* Guest & Rooms */}
               <div className="be-section-subtitle">GUEST & ROOMS</div>
-              <div className="be-guest-summary">
-                {guests.rooms} Room, {guests.adults} Adults{guests.children ? `, ${guests.children} Children` : ""}
-              </div>
+              {staySummary}
 
               {/* Selected Room Details */}
               {selectedPlan ? (
