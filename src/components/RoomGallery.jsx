@@ -73,7 +73,7 @@ export function RoomGallery({ photos, index, onChange, onClose, transitionMode =
   return (
     <div
       ref={frame}
-      className="relative isolate min-h-0 touch-pan-y overflow-hidden rounded-2xl bg-black"
+      className="relative isolate min-h-0 touch-pan-y overflow-hidden bg-black"
       role="region"
       aria-label="Room photos"
       aria-roledescription="carousel"
