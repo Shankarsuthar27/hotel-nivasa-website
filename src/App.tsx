@@ -93,10 +93,8 @@ type IconName =
   | "users"
   | "concierge"
   | "wifi"
-  | "dining"
   | "parking"
   | "compass"
-  | "celebration"
   | "arrow"
   | "pin"
   | "train"
@@ -134,11 +132,6 @@ function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
         <circle cx="12" cy="20" r=".7" fill="currentColor" />
       </>
     ),
-    dining: (
-      <>
-        <path d="M7 3v8M4 3v5c0 2 6 2 6 0V3M7 11v10M16 3v18M16 3c4 2 5 8 0 10" />
-      </>
-    ),
     parking: (
       <>
         <rect x="4" y="3" width="16" height="18" rx="1" />
@@ -149,11 +142,6 @@ function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
       <>
         <circle cx="12" cy="12" r="9" />
         <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
-      </>
-    ),
-    celebration: (
-      <>
-        <path d="m5 20 3-10 6 6-9 4ZM14 4l1 3M19 7l-3 1M18 13l3 1M10 3l2 2" />
       </>
     ),
     arrow: (
@@ -2678,10 +2666,8 @@ export default function App() {
           {[
             ["concierge", "24-Hour Concierge"],
             ["wifi", "High-Speed Wi-Fi"],
-            ["dining", "Rajasthani Dining"],
             ["parking", "Secure Parking"],
             ["compass", "Excursion Desk"],
-            ["celebration", "Celebration Lawn"],
           ].map(([icon, label]) => (
             <div className="amenity" key={label}>
               <Icon name={icon as IconName} size={31} />

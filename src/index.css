@@ -1167,7 +1167,7 @@ img {
   border-bottom: 1px solid #d9d1c5;
   border-top: 1px solid #d9d1c5;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   margin: auto;
   max-width: 1400px;
 }
@@ -1687,15 +1687,6 @@ footer {
   .room-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .amenity-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .amenity:nth-child(3) {
-    border-right: 0;
-  }
-  .amenity:nth-child(-n + 3) {
-    border-bottom: 1px solid #d9d1c5;
-  }
 }
 
 @media (max-width: 800px) {
@@ -1855,13 +1846,10 @@ footer {
   .amenity-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .amenity:nth-child(odd) {
-    border-right: 1px solid #d9d1c5;
-  }
   .amenity:nth-child(even) {
     border-right: 0;
   }
-  .amenity:nth-child(-n + 4) {
+  .amenity:nth-child(-n + 2) {
     border-bottom: 1px solid #d9d1c5;
   }
   .gallery-head {
