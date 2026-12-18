@@ -289,7 +289,10 @@ export function subscribeToRoomCatalog(
               ? `Only ${availableCount} Rooms Left`
               : "Few Rooms Available"
             : "Limited Availability",
-        image: String(data.imageUrl || preset.image),
+        image:
+          preset.id === "superior" || preset.id === "family"
+            ? preset.image
+            : String(data.imageUrl || preset.image),
         size: String(data.size || preset.size),
         bed: String(data.bed || preset.bed),
         guests: `Up to ${maxAdults} Adults, ${maxChildren} Children`,

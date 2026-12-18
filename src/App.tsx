@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { categories, gallery } from "./gallery";
 import logoImg from "./assets/hotel_nivasa_logo_transparent.png";
 import room1Img from "./assets/nivasa-deluxe.jpg";
 import room1Img2 from "./assets/nivasa-deluxe-2.jpg";
@@ -8,8 +9,6 @@ import roomBathMirrorImg from "./assets/nivasa-bath-mirror.jpg";
 import roomBathSuiteImg from "./assets/nivasa-bath-suite.jpg";
 import roomTeaServiceImg from "./assets/nivasa-tea-service.jpg";
 import roomRainShowerImg from "./assets/nivasa-rain-shower.jpg";
-import room2Img from "./assets/nivasa-superior.jpg";
-import room3Img from "./assets/nivasa-double-single.jpg";
 import heroLoungeImg from "./assets/hero-lounge.jpg";
 import heroReceptionDeskImg from "./assets/hero-reception-desk.jpg";
 import heroReceptionImg from "./assets/hero-reception.jpg";
@@ -37,6 +36,9 @@ import {
 import { HotelRoomBookingCard } from "./components/HotelRoomBookingCard";
 
 const HOTEL_ADDRESS = "12, Near High School, Station Road, Shivaji Nagar, Jalore (Raj.) 343001";
+const room2Img = `${import.meta.env.BASE_URL}supirior/DSC09608.jpg`;
+const semiDeluxePath = `${import.meta.env.BASE_URL}semi%20deluxe/`;
+const room3Img = `${semiDeluxePath}DSC09523.JPG`;
 
 const photos = {
   hero: heroExteriorImg,
@@ -234,38 +236,7 @@ const defaultRoomCatalog = getDefaultRoomCatalog({
   room3: room3Img,
 });
 
-const gallery = [
-  {
-    src: heroExteriorImg,
-    category: "architecture",
-    alt: "Hotel Nivasa exterior near High School on Station Road, Jalore",
-  },
-  {
-    src: heroReceptionImg,
-    category: "architecture",
-    alt: "Hotel Nivasa Reception & Lobby Desk in Jalore",
-  },
-  {
-    src: heroLoungeImg,
-    category: "courtyards",
-    alt: "Hotel Nivasa Guest Waiting Lounge & Seating Area",
-  },
-  {
-    src: heroReceptionDeskImg,
-    category: "architecture",
-    alt: "Hotel Nivasa 24-Hour Front Desk & Concierge",
-  },
-  { src: photos.room1, category: "chambers", alt: "Nivasa Deluxe King Room at Hotel Nivasa Jalore" },
-  { src: photos.room1Alt, category: "chambers", alt: "Nivasa Deluxe Room Interior & Seating at Hotel Nivasa Jalore" },
-  { src: photos.room1Alt2, category: "chambers", alt: "Nivasa Deluxe Twin & Family Bed Layout at Hotel Nivasa Jalore" },
-  { src: photos.amenitiesTray, category: "chambers", alt: "Hotel Nivasa In-Room Tea Tray & Toiletries Kit" },
-  { src: photos.bathMirror, category: "chambers", alt: "Illuminated LED Vanity Mirror & Washbasin at Hotel Nivasa" },
-  { src: photos.bathSuite, category: "chambers", alt: "Modern Marble En-Suite Bathroom at Hotel Nivasa Jalore" },
-  { src: photos.teaService, category: "chambers", alt: "Complimentary Tea & Glass Carafe Service at Hotel Nivasa" },
-  { src: photos.rainShower, category: "chambers", alt: "Rain Shower & Bath Amenities at Hotel Nivasa Jalore" },
-  { src: photos.room2, category: "chambers", alt: "Nivasa Superior Room at Hotel Nivasa Jalore" },
-  { src: photos.room3, category: "chambers", alt: "Nivasa Double & Single Bed Family Room at Hotel Nivasa Jalore" },
-];
+const galleryPreview = gallery.slice(0, 5);
 
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/travel/search?q=hotel%20nivasa%20jalore&g2lbs=ALtlIY2fl56SRaG4T8QuR4pCYYPEvQckWPi6mGhVpCjaQgVBEXbK49PfeHGhfqWXAl7esjDDJndrkhm8TVaysTR-lDlW-Tj7c78ReK5Q7fxkVk6nT-fjL2DtqFLYdXS6ZV1i7GjfsmFGRDbfxHfeyXNedSPxvhl9KdonfT5IvDZQObelWvVhYwJuzq2JUfciS4C0OPMbNRPn6bHlh33cPvPaGaOYqeEKm2PTjMTqTq0xcytQdhRmn7FskjhGvIXadIHOi7IaKrdV&hl=en-IN&gl=in&cs=1&ssta=1&ts=CAEaKwopEicyJTB4Mzk0MzAxYzU5OGFhNGY5ZDoweGEyNDRhYTM2MWE2ZmNjNmI&qs=CAEyFENnc0k2NWlfMC1IR3FxS2lBUkFCOAI&ap=ugEHcmV2aWV3cw&ictx=111&ved=0CAAQ5JsGahcKEwi41YOyz9yYAxUAAAAAHQAAAAAQBg";
@@ -468,6 +439,16 @@ export default function App() {
     index: number;
   } | null>(null);
 
+  const viewerRef = useRef<HTMLDialogElement>(null);
+  const viewerOpen = lightbox !== null;
+
+  useEffect(() => {
+    if (!viewerOpen) return;
+    const dialog = viewerRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, [viewerOpen]);
+
   const openRoomLightbox = (roomId: string, primaryImage: string, roomName: string) => {
     const sharedAmenityPhotos = [
       { src: photos.amenitiesTray, alt: `${roomName} — Complimentary Tea Tray & Hotel Nivasa Toiletries` },
@@ -488,8 +469,15 @@ export default function App() {
       });
       return;
     }
+    const roomPhotos = [{ src: primaryImage, alt: `${roomName} at Hotel Nivasa Jalore` }];
+    if (roomId === "family") {
+      roomPhotos.push(
+        { src: `${semiDeluxePath}DSC09524.JPG`, alt: `${roomName} with two beds beside the wardrobe` },
+        { src: `${semiDeluxePath}DSC09525.JPG`, alt: `${roomName} with a bedside table and mirror between the beds` },
+      );
+    }
     setLightbox({
-      items: [{ src: primaryImage, alt: `${roomName} at Hotel Nivasa Jalore` }, ...sharedAmenityPhotos],
+      items: [...roomPhotos, ...sharedAmenityPhotos],
       index: 0,
     });
   };
@@ -503,7 +491,7 @@ export default function App() {
       if (path.includes("/availability") || hash === "#availability") {
         return "/availability";
       }
-      if (path === "/visit-us-on") {
+      if (path === "/visit-us-on" || path === "/gallery") {
         return path;
       }
       if (localLandingPages[path]) {
@@ -631,6 +619,8 @@ export default function App() {
     if (typeof window === "undefined") return;
 
     const parseUrl = () => {
+      setLightbox(null);
+      setMenuOpen(false);
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
       const params = new URLSearchParams(window.location.search);
@@ -676,7 +666,7 @@ export default function App() {
         }
       }
 
-      const knownSections = ["story", "accommodations", "dining", "experiences", "gallery", "contact"];
+      const knownSections = ["story", "accommodations", "dining", "experiences", "contact"];
       const matchedSection = knownSections.find(
         (sec) =>
           path.endsWith(`/${sec}`) ||
@@ -689,7 +679,7 @@ export default function App() {
       const isCheckout = path.includes("/checkout") || hash === "#checkout";
       const isAvailability = path.includes("/availability") || hash === "#availability";
       const isLocalPage = Boolean(localLandingPages[normalizedPath]);
-      const isVisitUsPage = normalizedPath === "/visit-us-on";
+      const isStandalonePage = normalizedPath === "/visit-us-on" || normalizedPath === "/gallery";
 
       if (isCheckout) {
         setCurrentRoute("/checkout");
@@ -706,7 +696,7 @@ export default function App() {
       } else if (isAvailability) {
         setCurrentRoute("/availability");
         setBookingOpen(true);
-      } else if (isLocalPage || isVisitUsPage) {
+      } else if (isLocalPage || isStandalonePage) {
         setCurrentRoute(normalizedPath);
         setBookingOpen(false);
         setCheckoutOpen(false);
@@ -857,6 +847,10 @@ export default function App() {
     if (localPage) {
       title = localPage.title;
       description = localPage.metaDescription;
+    } else if (currentRoute === "/gallery") {
+      title = "Photo Gallery | Hotel Nivasa, Jalore";
+      description =
+        "Browse photos of Hotel Nivasa in Jalore, including guest rooms, bathrooms, the reception lounge and the hotel exterior.";
     } else if (currentRoute === "/visit-us-on") {
       title = "Plan Your Visit to Hotel Nivasa | Jalore, Rajasthan";
       description =
@@ -881,12 +875,17 @@ export default function App() {
     setBookingOpen(false);
     setCheckoutOpen(false);
     setConfirmedBooking(null);
+    if (slug === "/gallery") setGalleryFilter("all");
     setCurrentRoute(slug);
     window.history.pushState({ page: slug }, "", slug);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   const navigateToSection = (sectionId: string) => {
+    if (sectionId === "gallery" || sectionId === "visit-us-on") {
+      navigateToLocalPage(`/${sectionId}`);
+      return;
+    }
     setMenuOpen(false);
     setBookingOpen(false);
     setCheckoutOpen(false);
@@ -1817,71 +1816,231 @@ export default function App() {
     ["Visit Us", "visit-us-on", "/visit-us-on"],
   ];
 
+  const siteHeader = (
+    <header className={`site-header ${scrolled || menuOpen ? "solid" : ""}`}>
+      <a
+        href="/"
+        className="nav-logo"
+        aria-label="Hotel Nivasa home"
+        onClick={(e) => {
+          e.preventDefault();
+          navigateToHome();
+        }}
+      >
+        <img src={logoImg} alt="Hotel Nivasa" />
+      </a>
+      <nav className={menuOpen ? "open" : ""} aria-label="Main navigation">
+        {navItems.map(([label, target, path]) => (
+          <a
+            key={target}
+            href={path}
+            aria-current={path === currentRoute ? "page" : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToSection(target);
+            }}
+          >
+            {label}
+          </a>
+        ))}
+        <a
+          href="/availability"
+          className="mobile-reserve"
+          aria-label="Book Hotel in Jalore"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateToAvailability();
+          }}
+        >
+          Reserve now
+        </a>
+      </nav>
+      <a
+        href="/availability"
+        className="reserve-button"
+        aria-label="Book Hotel in Jalore"
+        onClick={(e) => {
+          e.preventDefault();
+          navigateToAvailability();
+        }}
+      >
+        Reserve now
+      </a>
+      <button
+        className="menu-button"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <Icon name={menuOpen ? "close" : "menu"} />
+      </button>
+    </header>
+  );
+
+  const siteFooter = (
+    <footer>
+      <div className="footer-brand">
+        <img src={logoImg} alt="Hotel Nivasa" />
+        <p>Where the gracious spirit of Marwar meets the quiet comforts of today.</p>
+      </div>
+      <div className="footer-links">
+        <div>
+          <h3>Explore</h3>
+          {navItems.slice(0, 5).map(([label, target, path]) => (
+            <a
+              key={target}
+              href={path}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSection(target);
+              }}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        <div>
+          <h3>Nearby Destinations</h3>
+          {[
+            ["Hotel Near Ahore", "/hotel-near-ahore"],
+            ["Hotel Near Bhinmal", "/hotel-near-bhinmal"],
+            ["Hotel Near Sanchore", "/hotel-near-sanchore"],
+            ["Hotel Near Takhatgarh", "/hotel-near-takhatgarh"],
+          ].map(([label, slug]) => (
+            <a
+              key={slug}
+              href={slug}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToLocalPage(slug);
+              }}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="tel:+916380430071">+91 63804 30071</a>
+          <a href="mailto:info@hotelnivasa.com">info@hotelnivasa.com</a>
+          <span>Check-in: 2:00 PM</span>
+          <span>Check-out: 11:00 AM</span>
+        </div>
+        <div>
+          <h3>Visit</h3>
+          <span>{HOTEL_ADDRESS}</span>
+          <a
+            href="https://maps.app.goo.gl/PW3ZuWLj1UmNFmqz8"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Google Maps Location
+          </a>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© 2026 Hotel Nivasa. All rights reserved.</span>
+        <span>Hotel Nivasa, Jalore</span>
+      </div>
+    </footer>
+  );
+
+  const imageViewer = lightbox !== null && lightbox.items[lightbox.index] && (
+    <dialog ref={viewerRef} className="modal lightbox" aria-label="Image viewer">
+      <button
+        className="modal-close"
+        onClick={() => setLightbox(null)}
+        aria-label="Close image"
+      >
+        <Icon name="close" />
+      </button>
+      {lightbox.items.length > 1 && (
+        <button
+          className="lightbox-nav prev"
+          onClick={() =>
+            setLightbox({
+              ...lightbox,
+              index: (lightbox.index - 1 + lightbox.items.length) % lightbox.items.length,
+            })
+          }
+          aria-label="Previous image"
+        >
+          ‹
+        </button>
+      )}
+      <img
+        src={lightbox.items[lightbox.index].src}
+        alt={lightbox.items[lightbox.index].alt}
+      />
+      {lightbox.items.length > 1 && (
+        <button
+          className="lightbox-nav next"
+          onClick={() =>
+            setLightbox({
+              ...lightbox,
+              index: (lightbox.index + 1) % lightbox.items.length,
+            })
+          }
+          aria-label="Next image"
+        >
+          ›
+        </button>
+      )}
+      <p aria-live="polite">
+        {lightbox.items.length > 1 ? `${lightbox.index + 1} / ${lightbox.items.length} · ` : ""}
+        {lightbox.items[lightbox.index].alt}
+      </p>
+    </dialog>
+  );
+
+  if (currentRoute === "/gallery") {
+    return (
+      <main>
+        {siteHeader}
+        <section className="photo-gallery" aria-labelledby="gallery-title">
+          <div className="gallery-title">
+            <p className="eyebrow">Hotel Nivasa · Jalore</p>
+            <h1 id="gallery-title">Photo <em>Gallery</em></h1>
+          </div>
+          <div className="gallery-toolbar">
+            <div className="filter-tabs compact" role="group" aria-label="Filter photos">
+              {["all", ...categories].map((category) => (
+                <button
+                  key={category}
+                  className={category === galleryFilter ? "active" : ""}
+                  aria-pressed={category === galleryFilter}
+                  onClick={() => setGalleryFilter(category)}
+                >
+                  {category === "all" ? "All photos" : category}
+                </button>
+              ))}
+            </div>
+            <span role="status">{filteredGallery.length} photos</span>
+          </div>
+          <div className="photo-grid">
+            {filteredGallery.map((item, index) => (
+              <button
+                key={item.src}
+                className={item.portrait ? "portrait" : undefined}
+                onClick={() => setLightbox({ items: filteredGallery, index })}
+                aria-label={`Enlarge photo of ${item.alt}`}
+              >
+                <img src={item.src} alt={item.alt} loading={index < 4 ? "eager" : "lazy"} />
+                <span>{item.alt} <Icon name="expand" size={18} /></span>
+              </button>
+            ))}
+          </div>
+        </section>
+        {siteFooter}
+        {imageViewer}
+      </main>
+    );
+  }
+
   if (currentRoute === "/visit-us-on") {
     return (
       <main className="visit-us-page">
-        <header className={`site-header ${scrolled || menuOpen ? "solid" : ""}`}>
-          <a
-            href="/"
-            className="nav-logo"
-            aria-label="Hotel Nivasa home"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToHome();
-            }}
-          >
-            <img src={logoImg} alt="Hotel Nivasa" />
-          </a>
-          <nav className={menuOpen ? "open" : ""} aria-label="Main navigation">
-            {navItems.map(([label, target, path]) => (
-              <a
-                key={target}
-                href={path}
-                aria-current={path === "/visit-us-on" ? "page" : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (path === "/visit-us-on") {
-                    navigateToLocalPage(path);
-                  } else {
-                    navigateToSection(target);
-                  }
-                }}
-              >
-                {label}
-              </a>
-            ))}
-            <a
-              href="/availability"
-              className="mobile-reserve"
-              aria-label="Book Hotel in Jalore"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateToAvailability();
-              }}
-            >
-              Reserve now
-            </a>
-          </nav>
-          <a
-            href="/availability"
-            className="reserve-button"
-            aria-label="Book Hotel in Jalore"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToAvailability();
-            }}
-          >
-            Reserve now
-          </a>
-          <button
-            className="menu-button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <Icon name={menuOpen ? "close" : "menu"} />
-          </button>
-        </header>
+        {siteHeader}
 
         <section className="visit-hero">
           <div
@@ -2027,17 +2186,13 @@ export default function App() {
           <div className="footer-links">
             <div>
               <h3>Explore</h3>
-              {navItems.slice(0, 4).map(([label, target, path]) => (
+              {navItems.slice(0, 5).map(([label, target, path]) => (
                 <a
                   key={target}
                   href={path}
                   onClick={(e) => {
                     e.preventDefault();
-                    if (path === "/visit-us-on") {
-                      navigateToLocalPage(path);
-                    } else {
-                      navigateToSection(target);
-                    }
+                    navigateToSection(target);
                   }}
                 >
                   {label}
@@ -2103,67 +2258,7 @@ export default function App() {
 
   return (
     <main>
-      <header className={`site-header ${scrolled || menuOpen ? "solid" : ""}`}>
-        <a
-          href="/"
-          className="nav-logo"
-          aria-label="Hotel Nivasa home"
-          onClick={(e) => {
-            e.preventDefault();
-            navigateToHome();
-          }}
-        >
-          <img src={logoImg} alt="Hotel Nivasa" />
-        </a>
-        <nav className={menuOpen ? "open" : ""} aria-label="Main navigation">
-          {navItems.map(([label, target, path]) => (
-            <a
-              key={target}
-              href={path}
-              onClick={(e) => {
-                e.preventDefault();
-                if (path === "/visit-us-on") {
-                  navigateToLocalPage(path);
-                } else {
-                  navigateToSection(target);
-                }
-              }}
-            >
-              {label}
-            </a>
-          ))}
-          <a
-            href="/availability"
-            className="mobile-reserve"
-            aria-label="Book Hotel in Jalore"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToAvailability();
-            }}
-          >
-            Reserve now
-          </a>
-        </nav>
-        <a
-          href="/availability"
-          className="reserve-button"
-          aria-label="Book Hotel in Jalore"
-          onClick={(e) => {
-            e.preventDefault();
-            navigateToAvailability();
-          }}
-        >
-          Reserve now
-        </a>
-        <button
-          className="menu-button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <Icon name={menuOpen ? "close" : "menu"} />
-        </button>
-      </header>
+      {siteHeader}
 
       <section id="top" className="hero">
         {/* Background hero showcase video */}
@@ -2673,30 +2768,23 @@ export default function App() {
             <p className="eyebrow">A glimpse of Nivasa</p>
             <h2>Stories in Detail</h2>
           </div>
-          <div className="filter-tabs compact">
-            {[
-              ["all", "All"],
-              ["architecture", "Architecture"],
-              ["chambers", "Chambers"],
-              ["dining", "Dining"],
-              ["courtyards", "Courtyards"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                className={galleryFilter === value ? "active" : ""}
-                onClick={() => setGalleryFilter(value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <a
+            className="text-link"
+            href="/gallery"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateToLocalPage("/gallery");
+            }}
+          >
+            View all photos <Icon name="arrow" size={18} />
+          </a>
         </div>
         <div className="gallery-grid">
-          {filteredGallery.map((item, index) => (
+          {galleryPreview.map((item, index) => (
             <button
               className="reveal"
               key={item.src}
-              onClick={() => setLightbox({ items: filteredGallery, index })}
+              onClick={() => setLightbox({ items: galleryPreview, index })}
               aria-label={`Open image: ${item.alt}`}
             >
               <img src={item.src} alt={item.alt} loading="lazy" />
@@ -2946,119 +3034,9 @@ export default function App() {
         </div>
       </section>
 
-      <footer>
-        <div className="footer-brand">
-          <img src={logoImg} alt="Hotel Nivasa" />
-          <p>Where the gracious spirit of Marwar meets the quiet comforts of today.</p>
-        </div>
-        <div className="footer-links">
-          <div>
-            <h3>Explore</h3>
-            {navItems.slice(0, 4).map(([label, target, path]) => (
-              <a
-                key={target}
-                href={path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToSection(target);
-                }}
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-          <div>
-            <h3>Nearby Destinations</h3>
-            {[
-              ["Hotel Near Ahore", "/hotel-near-ahore"],
-              ["Hotel Near Bhinmal", "/hotel-near-bhinmal"],
-              ["Hotel Near Sanchore", "/hotel-near-sanchore"],
-              ["Hotel Near Takhatgarh", "/hotel-near-takhatgarh"],
-            ].map(([label, slug]) => (
-              <a
-                key={slug}
-                href={slug}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToLocalPage(slug);
-                }}
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <a href="tel:+916380430071">+91 63804 30071</a>
-            <a href="mailto:info@hotelnivasa.com">info@hotelnivasa.com</a>
-            <span>Check-in: 2:00 PM</span>
-            <span>Check-out: 11:00 AM</span>
-          </div>
-          <div>
-            <h3>Visit</h3>
-            <span>{HOTEL_ADDRESS}</span>
-            <a
-              href="https://maps.app.goo.gl/PW3ZuWLj1UmNFmqz8"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Google Maps Location
-            </a>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 Hotel Nivasa. All rights reserved.</span>
-          <span>Hotel Nivasa, Jalore</span>
-        </div>
-      </footer>
+      {siteFooter}
 
-      {lightbox !== null && lightbox.items[lightbox.index] && (
-        <div className="modal lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-          <button
-            className="modal-close"
-            onClick={() => setLightbox(null)}
-            aria-label="Close image"
-          >
-            <Icon name="close" />
-          </button>
-          {lightbox.items.length > 1 && (
-            <button
-              className="lightbox-nav prev"
-              onClick={() =>
-                setLightbox({
-                  ...lightbox,
-                  index: (lightbox.index - 1 + lightbox.items.length) % lightbox.items.length,
-                })
-              }
-              aria-label="Previous image"
-            >
-              ‹
-            </button>
-          )}
-          <img
-            src={lightbox.items[lightbox.index].src}
-            alt={lightbox.items[lightbox.index].alt}
-          />
-          {lightbox.items.length > 1 && (
-            <button
-              className="lightbox-nav next"
-              onClick={() =>
-                setLightbox({
-                  ...lightbox,
-                  index: (lightbox.index + 1) % lightbox.items.length,
-                })
-              }
-              aria-label="Next image"
-            >
-              ›
-            </button>
-          )}
-          <p>
-            {lightbox.items.length > 1 ? `${lightbox.index + 1} / ${lightbox.items.length} · ` : ""}
-            {lightbox.items[lightbox.index].alt}
-          </p>
-        </div>
-      )}
+      {imageViewer}
 
       {bookingOpen && (
         <div
