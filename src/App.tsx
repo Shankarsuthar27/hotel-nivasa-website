@@ -2902,7 +2902,7 @@ export default function App() {
             of Jalore
           </h2>
           <p className="address">
-            <strong>Hotel Nivasa (होटल निवास)</strong>
+            <strong>Hotel Nivasa (होटल निवासा)</strong>
             <br />
             {HOTEL_ADDRESS}
             <br />
