@@ -2793,9 +2793,9 @@ export default function App() {
             </div>
           </div>
 
-          {/* 3-Card Carousel Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[0, 1, 2].map((offset) => {
+          {/* Carousel: Horizontal peek scroll on mobile, 3-Card Grid on desktop */}
+          <div className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-5 px-5 pb-1 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible">
+            {googleReviews.map((_, offset) => {
               const review = googleReviews[(reviewSlideIndex + offset) % googleReviews.length];
               const avatarColors = [
                 "bg-[#5b8c3e] text-white",
@@ -2805,8 +2805,8 @@ export default function App() {
               return (
                 <article
                   key={`${review.author}-${offset}`}
-                  className={`bg-white border border-gray-200/90 rounded-xl p-6 min-h-[168px] flex flex-col justify-start shadow-[0_1px_3px_rgba(0,0,0,0.03)] ${
-                    offset > 0 ? "hidden md:flex" : "flex"
+                  className={`bg-white border border-gray-200/90 rounded-xl p-6 min-h-[168px] flex-col justify-start shadow-[0_1px_3px_rgba(0,0,0,0.03)] shrink-0 w-[84%] sm:w-[60%] snap-start md:w-auto ${
+                    offset >= 3 ? "flex md:hidden" : "flex"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
