@@ -2547,10 +2547,10 @@ export default function App() {
             src={heroLoungeImg}
             alt="Hotel Nivasa Reception Lounge & Guest Seating"
           />
-          <div className="year-seal">
-            <strong>2026</strong>
+          {/* <div className="year-seal">
+            <strong>2027</strong>
             <span>A new chapter</span>
-          </div>
+          </div> */}
         </div>
         <div className="story-copy reveal delay-1">
           <p className="eyebrow">Welcome to Jalore</p>
