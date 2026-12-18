@@ -11,6 +11,7 @@ export const gallery: GalleryPhoto[] = [
   { src: "/assets/nivasa-superior.jpg", category: "Rooms", alt: "Nivasa Superior with a window seating area" },
   { src: "/images/gallery/dsc096342.webp", category: "Exterior", alt: "Hotel Nivasa on Station Road, Jalore", portrait: true },
   { src: "/assets/hero-lounge.jpg", category: "Lobby", alt: "Guest lounge beside reception" },
+  { src: `${import.meta.env.BASE_URL}new/DSC09633.JPG`, category: "Lobby", alt: "Lift and staircase at Hotel Nivasa", portrait: true },
   { src: "/assets/nivasa-deluxe-2.jpg", category: "Rooms", alt: "Nivasa Deluxe with a king bed and dressing mirror" },
   { src: "/images/detail.webp", category: "Details", alt: "Folded towels on the bed" },
   { src: "/assets/hero-reception.jpg", category: "Lobby", alt: "Hotel Nivasa reception desk" },

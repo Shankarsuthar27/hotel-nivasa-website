@@ -4,11 +4,7 @@ import logoImg from "./assets/hotel_nivasa_logo_transparent.png";
 import room1Img from "./assets/nivasa-deluxe.jpg";
 import room1Img2 from "./assets/nivasa-deluxe-2.jpg";
 import room1Img3 from "./assets/nivasa-deluxe-3.jpg";
-import roomAmenitiesTrayImg from "./assets/nivasa-amenities-tray.jpg";
-import roomBathMirrorImg from "./assets/nivasa-bath-mirror.jpg";
-import roomBathSuiteImg from "./assets/nivasa-bath-suite.jpg";
 import roomTeaServiceImg from "./assets/nivasa-tea-service.jpg";
-import roomRainShowerImg from "./assets/nivasa-rain-shower.jpg";
 import heroLoungeImg from "./assets/hero-lounge.jpg";
 import heroReceptionDeskImg from "./assets/hero-reception-desk.jpg";
 import heroReceptionImg from "./assets/hero-reception.jpg";
@@ -50,6 +46,7 @@ const superiorPath = `${import.meta.env.BASE_URL}supirior/`;
 const room2Img = `${superiorPath}DSC09608.jpg`;
 const semiDeluxePath = `${import.meta.env.BASE_URL}semi%20deluxe/`;
 const room3Img = `${semiDeluxePath}DSC09523.JPG`;
+const amenityPhotoBase = `${import.meta.env.BASE_URL}gemini/Gemini_Generated_Image_0aef2005ff4261f0`;
 
 const photos = {
   hero: heroExteriorImg,
@@ -58,11 +55,11 @@ const photos = {
   room1: room1Img,
   room1Alt: room1Img2,
   room1Alt2: room1Img3,
-  amenitiesTray: roomAmenitiesTrayImg,
-  bathMirror: roomBathMirrorImg,
-  bathSuite: roomBathSuiteImg,
-  teaService: roomTeaServiceImg,
-  rainShower: roomRainShowerImg,
+  amenitiesTray: `${amenityPhotoBase}%20(5).png`,
+  bathMirror: `${amenityPhotoBase}%20(2).png`,
+  bathSuite: `${amenityPhotoBase}%20(1).png`,
+  teaService: `${amenityPhotoBase}.png`,
+  rainShower: `${amenityPhotoBase}%20(3).png`,
   room2: room2Img,
   room3: room3Img,
   dining: roomTeaServiceImg,
@@ -247,7 +244,7 @@ const defaultRoomCatalog = getDefaultRoomCatalog({
   room3: room3Img,
 });
 
-const galleryPreview = gallery.slice(0, 5);
+const galleryPreview = gallery.slice(0, 6);
 
 const GOOGLE_REVIEWS_URL =
   "https://www.google.com/travel/search?q=hotel%20nivasa%20jalore&g2lbs=ALtlIY2fl56SRaG4T8QuR4pCYYPEvQckWPi6mGhVpCjaQgVBEXbK49PfeHGhfqWXAl7esjDDJndrkhm8TVaysTR-lDlW-Tj7c78ReK5Q7fxkVk6nT-fjL2DtqFLYdXS6ZV1i7GjfsmFGRDbfxHfeyXNedSPxvhl9KdonfT5IvDZQObelWvVhYwJuzq2JUfciS4C0OPMbNRPn6bHlh33cPvPaGaOYqeEKm2PTjMTqTq0xcytQdhRmn7FskjhGvIXadIHOi7IaKrdV&hl=en-IN&gl=in&cs=1&ssta=1&ts=CAEaKwopEicyJTB4Mzk0MzAxYzU5OGFhNGY5ZDoweGEyNDRhYTM2MWE2ZmNjNmI&qs=CAEyFENnc0k2NWlfMC1IR3FxS2lBUkFCOAI&ap=ugEHcmV2aWV3cw&ictx=111&ved=0CAAQ5JsGahcKEwi41YOyz9yYAxUAAAAAHQAAAAAQBg";
@@ -2766,7 +2763,7 @@ export default function App() {
         <div className="gallery-grid">
           {galleryPreview.map((item, index) => (
             <button
-              className="reveal"
+              className={item.portrait ? "reveal portrait" : "reveal"}
               key={item.src}
               onClick={() => setLightbox({ items: galleryPreview, index })}
               aria-label={`Open image: ${item.alt}`}
