@@ -38,7 +38,7 @@ function GalleryButton({ label, position, path, onClick }) {
   );
 }
 
-export function RoomGallery({ photos, index, onChange, onClose, transitionMode = "dip" }) {
+export function RoomGallery({ photos, index, onChange, onClose, transitionMode = "dip", showControls = true }) {
   const frame = useRef(null);
   const ready = useRef([]);
   const touchStart = useRef(null);
@@ -104,26 +104,32 @@ export function RoomGallery({ photos, index, onChange, onClose, transitionMode =
           />
         );
       })}
-      <GalleryButton
-        label="Close room details"
-        position="top-3 right-3"
-        path="M6 6l12 12M18 6 6 18"
-        onClick={onClose}
-      />
+      {showControls && (
+        <GalleryButton
+          label="Close room details"
+          position="top-3 right-3"
+          path="M6 6l12 12M18 6 6 18"
+          onClick={onClose}
+        />
+      )}
       {photos.length > 1 && (
         <>
-          <GalleryButton
-            label="Previous image"
-            position="top-1/2 left-3 -translate-y-1/2"
-            path="m15 5-7 7 7 7"
-            onClick={() => move(-1)}
-          />
-          <GalleryButton
-            label="Next image"
-            position="top-1/2 right-3 -translate-y-1/2"
-            path="m9 5 7 7-7 7"
-            onClick={() => move(1)}
-          />
+          {showControls && (
+            <>
+              <GalleryButton
+                label="Previous image"
+                position="top-1/2 left-3 -translate-y-1/2"
+                path="m15 5-7 7 7 7"
+                onClick={() => move(-1)}
+              />
+              <GalleryButton
+                label="Next image"
+                position="top-1/2 right-3 -translate-y-1/2"
+                path="m9 5 7 7-7 7"
+                onClick={() => move(1)}
+              />
+            </>
+          )}
           <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center gap-2">
             {photos.map((photo, i) => (
               <button
