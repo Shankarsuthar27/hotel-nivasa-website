@@ -550,19 +550,19 @@ export default function App() {
   });
   const [checkoutForm, setCheckoutForm] = useState({
     title: "Mr.",
-    firstName: "Jane",
-    lastName: "Doe",
-    email: "jane.doe@example.com",
-    phone: "9876543210",
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
     dob: "",
     country: "India",
-    city: "Mumbai",
-    state: "Maharashtra",
-    pincode: "400001",
+    city: "",
+    state: "",
+    pincode: "",
     gstNumber: "",
     specialRequests: "",
-    agreeTerms: true,
-    agreeCancellation: true,
+    agreeTerms: false,
+    agreeCancellation: false,
   });
   const [confirmedBooking, setConfirmedBooking] = useState<{
     bookingId: string;
@@ -1096,6 +1096,14 @@ export default function App() {
       alert("Please provide your email and phone number.");
       return;
     }
+    if (checkoutForm.phone.replace(/\D/g, "").length < 10) {
+      alert("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    if (!checkoutForm.city.trim()) {
+      alert("Please enter your city.");
+      return;
+    }
     if (!checkoutForm.agreeTerms || !checkoutForm.agreeCancellation) {
       alert("Please accept the terms and cancellation policy to proceed.");
       return;
@@ -1264,14 +1272,14 @@ export default function App() {
                 <div className="co-card">
                   {/* TITLE * */}
                   <div className="co-field">
-                    <label className="co-field-label">TITLE *</label>
+                    <label className="co-field-label" htmlFor="co-title">TITLE *</label>
                     <select
+                      id="co-title"
                       className="co-select"
                       value={checkoutForm.title}
                       onChange={(e) => setCheckoutForm({ ...checkoutForm, title: e.target.value })}
                       required
                     >
-                      <option value="Select Title" disabled>Select Title</option>
                       <option value="Mr.">Mr.</option>
                       <option value="Ms.">Ms.</option>
                       <option value="Mrs.">Mrs.</option>
@@ -1282,22 +1290,26 @@ export default function App() {
                   {/* FIRST NAME * & LAST NAME * */}
                   <div className="co-row-2">
                     <div className="co-field">
-                      <label className="co-field-label">FIRST NAME *</label>
+                      <label className="co-field-label" htmlFor="co-first-name">FIRST NAME *</label>
                       <input
+                        id="co-first-name"
                         type="text"
                         className="co-input"
-                        placeholder="Jane"
+                        placeholder="Enter first name"
+                        autoComplete="given-name"
                         required
                         value={checkoutForm.firstName}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, firstName: e.target.value })}
                       />
                     </div>
                     <div className="co-field">
-                      <label className="co-field-label">LAST NAME *</label>
+                      <label className="co-field-label" htmlFor="co-last-name">LAST NAME *</label>
                       <input
+                        id="co-last-name"
                         type="text"
                         className="co-input"
-                        placeholder="Doe"
+                        placeholder="Enter last name"
+                        autoComplete="family-name"
                         required
                         value={checkoutForm.lastName}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, lastName: e.target.value })}
@@ -1307,11 +1319,13 @@ export default function App() {
 
                   {/* EMAIL ADDRESS * */}
                   <div className="co-field">
-                    <label className="co-field-label">EMAIL ADDRESS *</label>
+                    <label className="co-field-label" htmlFor="co-email">EMAIL ADDRESS *</label>
                     <input
+                      id="co-email"
                       type="email"
                       className="co-input"
-                      placeholder="jane.doe@example.com"
+                      placeholder="you@example.com"
+                      autoComplete="email"
                       required
                       value={checkoutForm.email}
                       onChange={(e) => setCheckoutForm({ ...checkoutForm, email: e.target.value })}
@@ -1321,21 +1335,27 @@ export default function App() {
                   {/* PHONE NUMBER * & DATE OF BIRTH */}
                   <div className="co-row-2">
                     <div className="co-field">
-                      <label className="co-field-label">PHONE NUMBER *</label>
+                      <label className="co-field-label" htmlFor="co-phone">PHONE NUMBER *</label>
                       <input
+                        id="co-phone"
                         type="tel"
+                        inputMode="tel"
                         className="co-input"
-                        placeholder="9876543210"
+                        placeholder="10-digit mobile number"
+                        autoComplete="tel"
                         required
                         value={checkoutForm.phone}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, phone: e.target.value })}
                       />
                     </div>
                     <div className="co-field">
-                      <label className="co-field-label">DATE OF BIRTH</label>
+                      <label className="co-field-label" htmlFor="co-dob">DATE OF BIRTH</label>
                       <input
+                        id="co-dob"
                         type="date"
                         className="co-input"
+                        max={new Date().toISOString().split("T")[0]}
+                        autoComplete="bday"
                         value={checkoutForm.dob}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, dob: e.target.value })}
                       />
@@ -1345,9 +1365,11 @@ export default function App() {
                   {/* COUNTRY * & CITY * */}
                   <div className="co-row-2">
                     <div className="co-field">
-                      <label className="co-field-label">COUNTRY *</label>
+                      <label className="co-field-label" htmlFor="co-country">COUNTRY *</label>
                       <select
+                        id="co-country"
                         className="co-select"
+                        autoComplete="country-name"
                         value={checkoutForm.country}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, country: e.target.value })}
                         required
@@ -1364,11 +1386,13 @@ export default function App() {
                       </select>
                     </div>
                     <div className="co-field">
-                      <label className="co-field-label">CITY *</label>
+                      <label className="co-field-label" htmlFor="co-city">CITY *</label>
                       <input
+                        id="co-city"
                         type="text"
                         className="co-input"
-                        placeholder="Mumbai"
+                        placeholder="e.g., Jalore, Jaipur, Mumbai"
+                        autoComplete="address-level2"
                         required
                         value={checkoutForm.city}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, city: e.target.value })}
@@ -1379,21 +1403,27 @@ export default function App() {
                   {/* STATE & PINCODE */}
                   <div className="co-row-2">
                     <div className="co-field">
-                      <label className="co-field-label">STATE</label>
+                      <label className="co-field-label" htmlFor="co-state">STATE</label>
                       <input
+                        id="co-state"
                         type="text"
                         className="co-input"
-                        placeholder="Maharashtra"
+                        placeholder="e.g., Rajasthan"
+                        autoComplete="address-level1"
                         value={checkoutForm.state}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, state: e.target.value })}
                       />
                     </div>
                     <div className="co-field">
-                      <label className="co-field-label">PINCODE</label>
+                      <label className="co-field-label" htmlFor="co-pincode">PINCODE</label>
                       <input
+                        id="co-pincode"
                         type="text"
+                        inputMode="numeric"
+                        maxLength={10}
                         className="co-input"
-                        placeholder="400001"
+                        placeholder="e.g., 343001"
+                        autoComplete="postal-code"
                         value={checkoutForm.pincode}
                         onChange={(e) => setCheckoutForm({ ...checkoutForm, pincode: e.target.value })}
                       />
@@ -1402,13 +1432,17 @@ export default function App() {
 
                   {/* GST NUMBER (OPTIONAL) */}
                   <div className="co-field">
-                    <label className="co-field-label">GST NUMBER (OPTIONAL)</label>
+                    <label className="co-field-label" htmlFor="co-gst">GST NUMBER (OPTIONAL)</label>
                     <input
+                      id="co-gst"
                       type="text"
+                      maxLength={15}
                       className="co-input"
-                      placeholder="Enter GSTIN"
+                      placeholder="15-character GSTIN (e.g., 08ABCDE1234F1Z5)"
                       value={checkoutForm.gstNumber}
-                      onChange={(e) => setCheckoutForm({ ...checkoutForm, gstNumber: e.target.value })}
+                      onChange={(e) =>
+                        setCheckoutForm({ ...checkoutForm, gstNumber: e.target.value.toUpperCase() })
+                      }
                     />
                   </div>
 
@@ -2130,26 +2164,18 @@ export default function App() {
       </header>
 
       <section id="top" className="hero">
-        {/* Background sliding track */}
+        {/* Background hero showcase video */}
         <div className="hero-slider-viewport">
-          <div
-            className="hero-slider-track"
-            style={{ transform: `translateX(-${currentHeroSlide * 100}%)` }}
-          >
-            {heroSlides.map((slide, index) => (
-              <div
-                className={`hero-slide-item ${currentHeroSlide === index ? "active" : ""}`}
-                key={slide.url}
-              >
-                <img
-                  src={slide.url}
-                  alt={slide.title}
-                  className="hero-slide-img"
-                  loading={index === 0 ? "eager" : "lazy"}
-                />
-              </div>
-            ))}
-          </div>
+          <video
+            className="hero-video"
+            src="/hotel-video.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Hotel Nivasa Jalore showcase video"
+          />
         </div>
 
         {/* Hero dark luxury gradient overlay for contrast */}
@@ -2159,25 +2185,45 @@ export default function App() {
         <div className="hero-content">
           {localLandingPages[currentRoute] ? (
             <>
-              <p className="eyebrow light">{localLandingPages[currentRoute].distance}</p>
+              <div className="hero-eyebrow-wrap">
+                <span className="hero-eyebrow-line" aria-hidden="true" />
+                <p className="eyebrow light">{localLandingPages[currentRoute].distance}</p>
+                <span className="hero-eyebrow-line" aria-hidden="true" />
+              </div>
               <h1>{localLandingPages[currentRoute].h1}</h1>
               <p className="hero-subtitle">
                 {localLandingPages[currentRoute].highway} · Direct room booking on Station Road, Jalore.
               </p>
-              <a
-                className="text-link light"
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToHome();
-                }}
-              >
-                Explore Main Hotel Page <Icon name="arrow" size={18} />
-              </a>
+              <div className="hero-actions">
+                <a
+                  className="hero-btn-primary"
+                  href="/availability"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToAvailability();
+                  }}
+                >
+                  Check Availability
+                </a>
+                <a
+                  className="hero-btn-secondary"
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToHome();
+                  }}
+                >
+                  Explore Main Hotel Page <Icon name="arrow" size={16} />
+                </a>
+              </div>
             </>
           ) : (
             <>
-              <p className="eyebrow light">A heritage address in Jalore</p>
+              <div className="hero-eyebrow-wrap">
+                <span className="hero-eyebrow-line" aria-hidden="true" />
+                <p className="eyebrow light">A heritage address in Jalore</p>
+                <span className="hero-eyebrow-line" aria-hidden="true" />
+              </div>
               <h1>
                 Hotel Nivasa —
                 <br />
@@ -2187,50 +2233,37 @@ export default function App() {
                 Timeless Rajasthani hospitality on Station Road. Enjoy spacious rooms, Royal Marwari
                 dining, and instant direct hotel booking in Jalore.
               </p>
-              <a
-                className="text-link light"
-                href="/story"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateToSection("story");
-                }}
-              >
-                Discover Nivasa <Icon name="arrow" size={18} />
-              </a>
+              <div className="hero-actions">
+                <a
+                  className="hero-btn-primary"
+                  href="/availability"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToAvailability();
+                  }}
+                >
+                  Book Your Stay
+                </a>
+                <a
+                  className="hero-btn-secondary"
+                  href="/story"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToSection("story");
+                  }}
+                >
+                  Discover Nivasa <Icon name="arrow" size={16} />
+                </a>
+              </div>
+              <div className="hero-highlights" aria-label="Hotel highlights">
+                <span>Station Road, Jalore</span>
+                <i aria-hidden="true">◆</i>
+                <span>Royal Marwari Dining</span>
+                <i aria-hidden="true">◆</i>
+                <span>Best Direct Rate</span>
+              </div>
             </>
           )}
-        </div>
-
-        {/* Sliding Navigation Controls */}
-        <button
-          className="hero-nav-arrow prev"
-          onClick={prevHeroSlide}
-          aria-label="Previous slide"
-        >
-          <Icon name="arrow" size={20} />
-        </button>
-
-        <button
-          className="hero-nav-arrow next"
-          onClick={nextHeroSlide}
-          aria-label="Next slide"
-        >
-          <Icon name="arrow" size={20} />
-        </button>
-
-        {/* Slide Indicators / Dots */}
-        <div className="hero-indicators" role="tablist" aria-label="Hero slider pagination">
-          {heroSlides.map((slide, idx) => (
-            <button
-              key={slide.url}
-              className={`hero-dot ${currentHeroSlide === idx ? "active" : ""}`}
-              onClick={() => setCurrentHeroSlide(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              aria-selected={currentHeroSlide === idx}
-            >
-              <span className="hero-dot-bar" />
-            </button>
-          ))}
         </div>
 
         <div className="scroll-mark">
