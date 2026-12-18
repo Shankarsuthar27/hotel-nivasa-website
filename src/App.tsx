@@ -2583,7 +2583,7 @@ export default function App() {
 
       <section id="accommodations" className="rooms-section section">
         <div className="section-heading centered reveal">
-          <p className="eyebrow">Stay beautifully</p>
+          <p className="eyebrow font-white">Stay beautifully</p>
           <h2>Rooms & Suites</h2>
           <p>
             Private spaces shaped by local craft, quiet luxury, and the easy rhythm of Rajasthan.

@@ -1042,21 +1042,29 @@ img {
   background: white;
   color: var(--charcoal);
   min-width: 0;
-  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  /* border-radius: 14px; */
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.45s ease,
               border-color 0.4s ease;
 }
 .room-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.22);
-  border-color: rgba(229, 169, 59, 0.35);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.28);
+  border-color: rgba(242, 202, 118, 0.45);
 }
 .room-image {
-  height: 340px;
+  height: 300px;
   overflow: hidden;
   position: relative;
   cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: #0b1e42;
 }
 .room-image img {
   height: 100%;
@@ -1068,70 +1076,94 @@ img {
   transform: scale(1.065);
 }
 .room-image > .room-price {
-  background: rgba(7, 33, 84, 0.93);
-  bottom: 0;
-  color: var(--gold);
-  font: 500 13px var(--serif);
-  padding: 12px 17px;
+  background: rgba(7, 33, 84, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  /* border-radius: 8px; */
+  bottom: 14px;
+  color: #ffffff;
+  font: 600 15px var(--serif);
+  letter-spacing: 0.02em;
+  padding: 10px 18px;
   position: absolute;
-  right: 0;
+  right: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 .room-content {
-  padding: 30px;
+  padding: 26px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 .room-kicker {
   color: var(--maroon);
-  font-size: 8px;
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 0.2em;
   margin: 0 0 8px;
   text-transform: uppercase;
 }
 .room-content h3 {
   color: var(--navy);
-  font: 500 31px/1.1 var(--serif);
-  margin: 0 0 16px;
+  font: 500 30px/1.15 var(--serif);
+  margin: 0 0 14px;
 }
 .room-meta {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .room-meta span {
-  border-right: 1px solid #ddd;
-  font-size: 9px;
+  border-right: 1px solid #d8dee6;
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.06em;
-  padding-right: 12px;
+  padding-right: 10px;
   text-transform: uppercase;
 }
+.room-meta span:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
 .room-content > p:not(.room-kicker) {
-  color: #65707a;
-  font-size: 11px;
-  line-height: 1.8;
+  color: #5c6672;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 12px 0 22px;
 }
 .room-actions {
   align-items: center;
-  border-top: 1px solid #eee;
+  border-top: 1px solid #eceff3;
   display: flex;
   justify-content: space-between;
-  margin-top: 22px;
-  padding-top: 20px;
+  margin-top: auto;
+  padding-top: 18px;
 }
 .room-actions button {
   background: none;
   border: 0;
-  color: var(--navy);
+  color: #475569;
   cursor: pointer;
-  font-size: 9px;
-  letter-spacing: 0.1em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   padding: 0;
   text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+.room-actions button:hover {
+  color: var(--navy);
 }
 .room-actions .book-link {
   align-items: center;
   color: var(--maroon);
   display: flex;
   gap: 7px;
+  font-size: 13.5px;
   font-weight: 600;
+  text-decoration: none;
   transition: color 0.25s ease;
 }
 .room-actions .book-link svg {
