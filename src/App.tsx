@@ -36,6 +36,8 @@ import {
 } from "./services/razorpayService";
 import { HotelRoomBookingCard } from "./components/HotelRoomBookingCard";
 
+const HOTEL_ADDRESS = "12, Near High School, Station Road, Shivaji Nagar, Jalore (Raj.) 343001";
+
 const photos = {
   hero: heroExteriorImg,
   courtyard: heroLoungeImg,
@@ -60,7 +62,7 @@ const heroSlides = [
   {
     url: heroExteriorImg,
     title: "Hotel Nivasa Exterior, Station Road Jalore",
-    caption: "Meenakshi Tower · Shivaji Nagar, Jalore",
+    caption: HOTEL_ADDRESS,
   },
   {
     url: heroReceptionImg,
@@ -236,7 +238,7 @@ const gallery = [
   {
     src: heroExteriorImg,
     category: "architecture",
-    alt: "Hotel Nivasa Exterior Building at Meenakshi Tower, Station Road Jalore",
+    alt: "Hotel Nivasa exterior near High School on Station Road, Jalore",
   },
   {
     src: heroReceptionImg,
@@ -1770,7 +1772,7 @@ export default function App() {
                 )}
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "#64748b" }}>Hotel Address:</span>
-                  <span style={{ color: "#0f172a", textAlign: "right", maxWidth: "60%" }}>Station Road, Mudtra Sili, Jalore 343001</span>
+                  <span style={{ color: "#0f172a", textAlign: "right", maxWidth: "60%" }}>{HOTEL_ADDRESS}</span>
                 </div>
               </div>
 
@@ -1935,14 +1937,8 @@ export default function App() {
             <div className="visit-address-card">
               <span className="visit-card-kicker">Hotel Nivasa</span>
               <h3>We’re here to welcome you</h3>
-              <address>
-                Plot No. 12, Station Road, Mudtra Sili
-                <br />
-                Shivaji Nagar (Near High School)
-                <br />
-                Jalor, Rajasthan 343001
-              </address>
-              <p className="visit-plus-code">Plus Code: 8JXJ+PC Jalor, Rajasthan</p>
+              <address>{HOTEL_ADDRESS}</address>
+              <p className="visit-plus-code">Plus Code: 8JXJ+PC Jalore, Rajasthan</p>
               <div className="visit-contact-links">
                 <a href="tel:+916380430071">Call +91 63804 30071</a>
                 <a href="mailto:info@hotelnivasa.com">Email the hotel</a>
@@ -2077,13 +2073,7 @@ export default function App() {
             </div>
             <div>
               <h3>Visit</h3>
-              <span>
-                Plot No. 12, Station Road
-                <br />
-                Shivaji Nagar, Mudtra Sili
-                <br />
-                Jalor, Rajasthan 343001
-              </span>
+              <span>{HOTEL_ADDRESS}</span>
               <a
                 href="https://maps.app.goo.gl/PW3ZuWLj1UmNFmqz8"
                 target="_blank"
@@ -2914,14 +2904,10 @@ export default function App() {
           <p className="address">
             <strong>Hotel Nivasa (होटल निवास)</strong>
             <br />
-            Plot No. 12, Station Road, Mudtra Sili
-            <br />
-            Shivaji Nagar (Near High School)
-            <br />
-            Jalor, Rajasthan 343001
+            {HOTEL_ADDRESS}
             <br />
             <span style={{ color: "var(--gold-muted)", display: "inline-block", marginTop: "4px", fontSize: "0.85em" }}>
-              Plus Code: 8JXJ+PC Jalor, Rajasthan
+              Plus Code: 8JXJ+PC Jalore, Rajasthan
             </span>
           </p>
           <div className="regional-connectivity">
@@ -3010,13 +2996,7 @@ export default function App() {
           </div>
           <div>
             <h3>Visit</h3>
-            <span>
-              Plot No. 12, Station Road
-              <br />
-              Shivaji Nagar, Mudtra Sili
-              <br />
-              Jalor, Rajasthan 343001
-            </span>
+            <span>{HOTEL_ADDRESS}</span>
             <a
               href="https://maps.app.goo.gl/PW3ZuWLj1UmNFmqz8"
               target="_blank"
