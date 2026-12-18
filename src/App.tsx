@@ -384,7 +384,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
     whyChoose: [
       "Convenient regional hub ~72 km from Bhinmal with direct road & rail links at Jalore Station",
       "Ideal stopover for pilgrims visiting Sundha Mataji and families traveling across Marwar",
-      "Thoughtfully appointed chambers with king beds, climate control, and private courtyard views",
+      "Thoughtfully appointed chambers with king beds, climate control",
       "Instant online room booking with flexible meal plans (Breakfast, MAP, and All Meals)",
     ],
     highlights:
@@ -2572,9 +2572,9 @@ export default function App() {
                     <span>{room.guests}</span>
                   </div>
                   <p>
-                    {room.view}
-                    {room.id === "family" ? " · Common bathroom" : ""} · High-speed Wi-Fi · Climate
-                    control · Artisanal interiors
+                    {room.id === "superior" && room.view && `${room.view} · `}
+                    {room.id === "family" && "Common bathroom · "}
+                    High-speed Wi-Fi · Climate control · Artisanal interiors
                   </p>
                   <div className="room-actions">
                     <button onClick={() => navigateToAvailability(room.name)}>View details</button>

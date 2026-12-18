@@ -63,7 +63,7 @@ export function getDefaultRoomCatalog(assets: RoomAssets): RoomCatalogItem[] {
       size: "310 sq ft",
       bed: "King Bed",
       guests: "Up to 4 Adults, 2 Children",
-      view: "Courtyard View",
+      view: "View",
       priceFormatted: "₹2,500",
       basePrice: 2500,
       extraAdultPrice: 1000,
