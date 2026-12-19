@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   clampGuestCount,
-  defaultRoomGuests,
   guestDescription,
   guestLimits,
   type RoomGuests,
@@ -158,17 +157,7 @@ export function RoomGuestPicker({ rooms, onChange, onClose, className }: Props) 
           );
         })}
       </div>
-      <div className="flex shrink-0 items-center justify-between border-t border-[#e5e7eb] px-4 py-2.5">
-        <button
-          type="button"
-          className="picker-action"
-          onClick={() => {
-            onChange([...rooms, { ...defaultRoomGuests }]);
-            setActive(rooms.length);
-          }}
-        >
-          + Add Room
-        </button>
+      <div className="flex shrink-0 items-center justify-end border-t border-[#e5e7eb] px-4 py-2.5">
         <button type="button" className="picker-apply" onClick={onClose}>
           Apply
         </button>
