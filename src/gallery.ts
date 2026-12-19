@@ -8,22 +8,18 @@ export type GalleryPhoto = {
 };
 
 export const gallery: GalleryPhoto[] = [
-  { src: "/assets/nivasa-superior.jpg", category: "Rooms", alt: "Nivasa Superior with a window seating area" },
   { src: "/images/gallery/dsc096342.webp", category: "Exterior", alt: "Hotel Nivasa on Station Road, Jalore", portrait: true },
   { src: "/assets/hero-lounge.jpg", category: "Lobby", alt: "Guest lounge beside reception" },
   { src: `${import.meta.env.BASE_URL}new/DSC09633.JPG`, category: "Lobby", alt: "Lift and staircase at Hotel Nivasa", portrait: true },
   { src: "/assets/nivasa-deluxe-2.jpg", category: "Rooms", alt: "Nivasa Deluxe with a king bed and dressing mirror" },
   { src: "/images/detail.webp", category: "Details", alt: "Folded towels on the bed" },
   { src: "/assets/hero-reception.jpg", category: "Lobby", alt: "Hotel Nivasa reception desk" },
-  { src: "/assets/nivasa-double-single.jpg", category: "Rooms", alt: "Double and single beds in the family room" },
   { src: "/assets/nivasa-bath-mirror.jpg", category: "Bathrooms", alt: "Illuminated mirror above the washbasin", portrait: true },
   { src: "/assets/hero-exterior.jpg", category: "Exterior", alt: "The hotel entrance and balconies" },
-  { src: "/assets/nivasa-deluxe.jpg", category: "Rooms", alt: "Deluxe room with a wardrobe and desk" },
   { src: "/assets/nivasa-amenities-tray.jpg", category: "Details", alt: "Tea tray and guest amenities" },
   { src: "/images/corridor.webp", category: "Lobby", alt: "Guest room corridor with recessed lighting", portrait: true },
   { src: "/assets/hero-reception-desk.jpg", category: "Lobby", alt: "View across the lobby from the front desk" },
   { src: "/assets/nivasa-deluxe-3.jpg", category: "Rooms", alt: "Two beds facing the television and desk" },
-  { src: "/assets/nivasa-deluxe2.jpg", category: "Rooms", alt: "Guest room with bedside lamps and seating" },
   { src: "/assets/nivasa-bath-suite.jpg", category: "Bathrooms", alt: "Towels and shower fittings beside the vanity", portrait: true },
   { src: "/images/suite.webp", category: "Rooms", alt: "Guest room with a writing desk and wall-mounted television" },
   { src: "/images/gallery/dsc09638.webp", category: "Exterior", alt: "Front of Hotel Nivasa framed by trees", portrait: true },

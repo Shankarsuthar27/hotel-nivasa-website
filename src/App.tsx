@@ -336,7 +336,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
     town: "Ahore",
     title: "Best Hotel Near Ahore | Luxury Stay at Hotel Nivasa Jalore",
     metaDescription:
-      "Looking for a luxury hotel near Ahore? Hotel Nivasa on Station Road, Jalore is just 25 minutes from Ahore with spacious rooms, parking & Marwari dining.",
+      "Looking for a luxury hotel near Ahore? Hotel Nivasa on Station Road, Jalore is just 25 minutes from Ahore with spacious rooms, parking & 24-hour hospitality.",
     h1: "Best Hotel Near Ahore — Luxury Stay at Hotel Nivasa Jalore",
     distance: "~18 km · 25 mins from Ahore",
     highway: "Direct access via NH-325 (Jalore–Ahore Highway)",
@@ -346,7 +346,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
       "Only 18 km (25 minutes) from Ahore via NH-325 with effortless arrival at Station Road, Jalore",
       "Spacious Deluxe, Superior, and Family (Double + Single Bed) rooms starting from ₹4,800/night",
       "Secure on-site private parking, 24-hour front desk check-in, and high-speed Wi-Fi",
-      "Authentic Royal Marwari dining prepared fresh daily with seasonal regional ingredients",
+      "Gracious Rajasthani hospitality with 24-hour front desk support and serene guest lounges",
     ],
     highlights:
       "Whether you are attending a family celebration in Ahore, visiting regional offices, or exploring historic temples and Suvarnagiri Fort in Jalore, Hotel Nivasa combines traditional Marwari warmth with modern hospitality. Book directly online for guaranteed best rates and priority check-in.",
@@ -356,7 +356,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
     town: "Bhinmal",
     title: "Best Hotel Near Bhinmal | Room Booking – Hotel Nivasa Jalore",
     metaDescription:
-      "Book the best hotel near Bhinmal at Hotel Nivasa Jalore. Spacious family rooms, Marwari dining & secure parking with easy connectivity from Bhinmal.",
+      "Book the best hotel near Bhinmal at Hotel Nivasa Jalore. Spacious family rooms, modern comforts & secure parking with easy connectivity from Bhinmal.",
     h1: "Best Hotel Near Bhinmal — Room Booking at Hotel Nivasa Jalore",
     distance: "~72 km · 1 hr 20 mins from Bhinmal",
     highway: "Smooth connectivity via SH-16 & Jalore Station Road",
@@ -369,7 +369,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
       "Instant online room booking with flexible meal plans (Breakfast, MAP, and All Meals)",
     ],
     highlights:
-      "After a long journey from Bhinmal or a day of business and pilgrimage, unwind in quiet luxury at Hotel Nivasa. Enjoy freshly cooked Rajasthani thalis, dedicated concierge assistance for local excursions, and safe parking for private vehicles.",
+      "After a long journey from Bhinmal or a day of business and pilgrimage, unwind in quiet luxury at Hotel Nivasa. Enjoy peaceful air-conditioned rooms, dedicated concierge assistance for local excursions, and safe parking for private vehicles.",
   },
   "/hotel-near-sanchore": {
     slug: "/hotel-near-sanchore",
@@ -386,7 +386,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
       "Preferred luxury accommodation for Sanchore–Jalore–Jodhpur business and family routes",
       "Family-friendly Double & Single Bed suites accommodating up to 3 guests comfortably",
       "24-hour concierge, reliable high-speed Wi-Fi for remote work, and GST-compliant invoicing",
-      "Celebration lawn and curated Royal Marwari dining for group gatherings and stays",
+      "Thoughtful group accommodations and attentive 24-hour front desk support for family stays",
     ],
     highlights:
       "Skip basic transit motels and enjoy a restful night in Jalore's finest boutique address. Whether you are heading toward Sanchore, Barmer, or Mount Abu, Hotel Nivasa ensures seamless check-in, spotless rooms, and direct booking savings with promo code NIVASA10.",
@@ -396,7 +396,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
     town: "Takhatgarh",
     title: "Best Hotel Near Takhatgarh | Hotel Nivasa Jalore Booking",
     metaDescription:
-      "Book the best hotel near Takhatgarh at Hotel Nivasa Jalore. Just 50 minutes away via Ahore–Takhatgarh Road with luxury rooms, parking & Marwari dining.",
+      "Book the best hotel near Takhatgarh at Hotel Nivasa Jalore. Just 50 minutes away via Ahore–Takhatgarh Road with luxury rooms, parking & 24-hour hospitality.",
     h1: "Best Hotel Near Takhatgarh — Hotel Nivasa Jalore Booking",
     distance: "~48 km · 50 mins from Takhatgarh",
     highway: "Easy drive via Takhatgarh–Ahore–Jalore Road (NH-325)",
@@ -406,7 +406,7 @@ const localLandingPages: Record<string, LocalLandingPage> = {
       "Quick 48 km (50-minute) drive from Takhatgarh via smooth NH-325 highway connectivity",
       "Minutes from Jalore Railway Station for guests arriving by train to visit Takhatgarh",
       "Quiet heritage courtyard setting with Deluxe, Superior, and Family rooms",
-      "Complimentary morning tea, secure parking, and Royal Marwari dining on-site",
+      "In-room tea & coffee service, secure parking, and attentive 24-hour front desk care",
     ],
     highlights:
       "Perfect for NRI families, wedding parties, and business visitors traveling to Takhatgarh and nearby towns, Hotel Nivasa offers clean, refined rooms and effortless online reservations. Reserve your room directly on our website for instant confirmation.",
@@ -687,7 +687,7 @@ export default function App() {
         }
       }
 
-      const knownSections = ["story", "accommodations", "dining", "experiences", "contact"];
+      const knownSections = ["story", "accommodations", "hospitality", "experiences", "contact"];
       const matchedSection = knownSections.find(
         (sec) =>
           path.endsWith(`/${sec}`) ||
@@ -872,7 +872,7 @@ export default function App() {
     const localPage = localLandingPages[currentRoute];
     let title = "Jalore Hotel Booking | Hotel Nivasa – Luxury Stay in Jalore";
     let description =
-      "Book Hotel Nivasa, the best hotel in Jalore on Station Road. Luxury rooms, Marwari dining & easy access from Ahore, Bhinmal, Takhatgarh & Sanchore.";
+      "Book Hotel Nivasa, the best hotel in Jalore on Station Road. Luxury rooms, modern comforts & easy access from Ahore, Bhinmal, Takhatgarh & Sanchore.";
 
     if (localPage) {
       title = localPage.title;
@@ -1849,7 +1849,6 @@ export default function App() {
   const navItems: [string, string, string][] = [
     ["Our Story", "story", "/story"],
     ["Accommodations", "accommodations", "/accommodations"],
-    ["Dining", "dining", "/dining"],
     ["Experiences", "experiences", "/experiences"],
     ["Gallery", "gallery", "/gallery"],
     ["Location & Contact", "contact", "/contact"],
@@ -2385,8 +2384,8 @@ export default function App() {
                 Luxury Hotel in Jalore
               </h1>
               <p className="hero-subtitle">
-                Timeless Rajasthani hospitality on Station Road. Enjoy spacious rooms, Royal Marwari
-                dining, and instant direct hotel booking in Jalore.
+                Timeless Rajasthani hospitality on Station Road. Enjoy spacious rooms, thoughtful
+                comforts, and instant direct hotel booking in Jalore.
               </p>
               <div className="hero-actions">
                 <a
@@ -2413,7 +2412,7 @@ export default function App() {
               <div className="hero-highlights" aria-label="Hotel highlights">
                 <span>Station Road, Jalore</span>
                 <i aria-hidden="true">◆</i>
-                <span>Royal Marwari Dining</span>
+                <span>24-Hour Concierge</span>
                 <i aria-hidden="true">◆</i>
                 <span>Best Direct Rate</span>
               </div>
@@ -2662,33 +2661,33 @@ export default function App() {
         </div>
       </section>
 
-      <section id="dining" className="features section">
+      <section id="hospitality" className="features section">
         <article className="feature-card reveal">
           <img
-            src={photos.dining}
-            alt="Royal Marwari Dining at Hotel Nivasa Jalore"
+            src={photos.courtyard}
+            alt="Warm Rajasthani hospitality and guest lounge at Hotel Nivasa Jalore"
             loading="lazy"
           />
           <div className="feature-content">
-            <p className="eyebrow light">Flavours of the region</p>
+            <p className="eyebrow light">Thoughtful comfort</p>
             <h2>
-              Royal Marwari
+              Warm Marwari
               <br />
-              Dining
+              Hospitality
             </h2>
             <p>
-              Generous local recipes, seasonal ingredients, and contemporary classics—served with
-              warmth.
+              Peaceful air-conditioned rooms, in-room tea &amp; coffee service, and 24-hour front
+              desk care.
             </p>
             <a
-              href="/contact"
+              href="/accommodations"
               className="text-link light"
               onClick={(e) => {
                 e.preventDefault();
-                navigateToSection("contact");
+                navigateToSection("accommodations");
               }}
             >
-              Explore dining <Icon name="arrow" size={18} />
+              Explore rooms <Icon name="arrow" size={18} />
             </a>
           </div>
         </article>
